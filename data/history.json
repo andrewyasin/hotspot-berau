@@ -1408,5 +1408,16 @@
     "by_level": {
       "Sedang": 2
     }
+  },
+  {
+    "date": "2026-11-28",
+    "total": 2,
+    "by_kecamatan": {
+      "BATU PUTIH": 1,
+      "SEGAH": 1
+    },
+    "by_level": {
+      "Sedang": 2
+    }
   }
 ]

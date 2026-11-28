@@ -1,33 +1,33 @@
 {
-  "updatedAt": "2026-11-28T00:35:12.278Z",
-  "scrapedAt": "2026-11-28T08:36:35.907887+08:00",
-  "sourceDate": "2026-11-27",
-  "totalKaltim": 29,
+  "updatedAt": "2026-11-28T14:05:03.553Z",
+  "scrapedAt": "2026-11-28T22:24:29.196436+08:00",
+  "sourceDate": "2026-11-28",
+  "totalKaltim": 74,
   "totalBerau": 2,
   "points": [
     {
-      "lat": 1.1912,
-      "lon": 118.0951,
+      "lat": 1.1944,
+      "lon": 118.0959,
       "confidence": 8,
       "level": "sedang",
       "levelName": "Sedang",
       "satelit": "NOAA21",
       "kabupaten": "BERAU",
       "kecamatan": "BATU PUTIH",
-      "tanggal": "2026-11-27",
-      "waktu": "00:56"
+      "tanggal": "2026-11-28",
+      "waktu": "00:38"
     },
     {
-      "lat": 1.1913,
-      "lon": 118.0958,
+      "lat": 2.2076,
+      "lon": 116.9878,
       "confidence": 8,
       "level": "sedang",
       "levelName": "Sedang",
-      "satelit": "NOAA21",
+      "satelit": "NOAA20",
       "kabupaten": "BERAU",
-      "kecamatan": "BATU PUTIH",
-      "tanggal": "2026-11-27",
-      "waktu": "00:56"
+      "kecamatan": "SEGAH",
+      "tanggal": "2026-11-28",
+      "waktu": "12:35"
     }
   ]
 }

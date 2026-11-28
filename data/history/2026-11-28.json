@@ -1,0 +1,26 @@
+[
+  {
+    "lat": 1.1944,
+    "lon": 118.0959,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "BATU PUTIH",
+    "tanggal": "2026-11-28",
+    "waktu": "00:38"
+  },
+  {
+    "lat": 2.2076,
+    "lon": 116.9878,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "SEGAH",
+    "tanggal": "2026-11-28",
+    "waktu": "12:35"
+  }
+]
