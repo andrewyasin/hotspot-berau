@@ -1422,13 +1422,17 @@
   },
   {
     "date": "2026-11-29",
-    "total": 4,
+    "total": 16,
     "by_kecamatan": {
+      "SEGAH": 5,
+      "BIATAN": 3,
+      "TABALAR": 3,
       "SAMBALIUNG": 2,
-      "TABALAR": 2
+      "TALISAYAN": 2,
+      "GUNUNG TABUR": 1
     },
     "by_level": {
-      "Sedang": 4
+      "Sedang": 16
     }
   }
 ]
