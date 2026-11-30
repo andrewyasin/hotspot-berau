@@ -1437,15 +1437,20 @@
   },
   {
     "date": "2026-11-30",
-    "total": 8,
+    "total": 26,
     "by_kecamatan": {
-      "BIATAN": 3,
-      "TALISAYAN": 3,
-      "BATU PUTIH": 1,
-      "SEGAH": 1
+      "BIATAN": 9,
+      "SEGAH": 4,
+      "TABALAR": 4,
+      "TALISAYAN": 4,
+      "BATU PUTIH": 2,
+      "KELAY": 2,
+      "TELUK BAYUR": 1
     },
     "by_level": {
-      "Sedang": 8
+      "Sedang": 24,
+      "Rendah": 1,
+      "Tinggi": 1
     }
   }
 ]
