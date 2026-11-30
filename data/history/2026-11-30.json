@@ -1,0 +1,98 @@
+[
+  {
+    "lat": 1.2136,
+    "lon": 118.2748,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "BATU PUTIH",
+    "tanggal": "2026-11-30",
+    "waktu": "00:00"
+  },
+  {
+    "lat": 1.459,
+    "lon": 117.9522,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "BIATAN",
+    "tanggal": "2026-11-30",
+    "waktu": "00:00"
+  },
+  {
+    "lat": 1.4589,
+    "lon": 117.9505,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "BIATAN",
+    "tanggal": "2026-11-30",
+    "waktu": "00:56"
+  },
+  {
+    "lat": 1.4575,
+    "lon": 117.952,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "BIATAN",
+    "tanggal": "2026-11-30",
+    "waktu": "00:56"
+  },
+  {
+    "lat": 2.3168,
+    "lon": 116.9922,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "SEGAH",
+    "tanggal": "2026-11-30",
+    "waktu": "00:56"
+  },
+  {
+    "lat": 1.5259,
+    "lon": 118.1797,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "TALISAYAN",
+    "tanggal": "2026-11-30",
+    "waktu": "00:00"
+  },
+  {
+    "lat": 1.5228,
+    "lon": 118.1777,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "TALISAYAN",
+    "tanggal": "2026-11-30",
+    "waktu": "00:56"
+  },
+  {
+    "lat": 1.5234,
+    "lon": 118.1762,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "TALISAYAN",
+    "tanggal": "2026-11-30",
+    "waktu": "00:56"
+  }
+]
