@@ -1452,5 +1452,18 @@
       "Rendah": 1,
       "Tinggi": 1
     }
+  },
+  {
+    "date": "2026-12-01",
+    "total": 9,
+    "by_kecamatan": {
+      "KELAY": 6,
+      "GUNUNG TABUR": 1,
+      "SAMBALIUNG": 1,
+      "SEGAH": 1
+    },
+    "by_level": {
+      "Sedang": 9
+    }
   }
 ]

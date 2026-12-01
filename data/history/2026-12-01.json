@@ -1,0 +1,110 @@
+[
+  {
+    "lat": 2.2395,
+    "lon": 117.633,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "GUNUNG TABUR",
+    "tanggal": "2026-12-01",
+    "waktu": "00:38"
+  },
+  {
+    "lat": 1.6892,
+    "lon": 117.181,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "KELAY",
+    "tanggal": "2026-12-01",
+    "waktu": "01:21"
+  },
+  {
+    "lat": 1.694,
+    "lon": 117.1816,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "KELAY",
+    "tanggal": "2026-12-01",
+    "waktu": "01:21"
+  },
+  {
+    "lat": 1.6879,
+    "lon": 117.1805,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "KELAY",
+    "tanggal": "2026-12-01",
+    "waktu": "01:21"
+  },
+  {
+    "lat": 1.694,
+    "lon": 117.1804,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "KELAY",
+    "tanggal": "2026-12-01",
+    "waktu": "00:38"
+  },
+  {
+    "lat": 1.6906,
+    "lon": 117.1798,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "KELAY",
+    "tanggal": "2026-12-01",
+    "waktu": "00:38"
+  },
+  {
+    "lat": 1.64,
+    "lon": 117.1873,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "KELAY",
+    "tanggal": "2026-12-01",
+    "waktu": "00:38"
+  },
+  {
+    "lat": 2.0953,
+    "lon": 117.6615,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "SAMBALIUNG",
+    "tanggal": "2026-12-01",
+    "waktu": "00:38"
+  },
+  {
+    "lat": 2.2077,
+    "lon": 116.9869,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "SEGAH",
+    "tanggal": "2026-12-01",
+    "waktu": "00:38"
+  }
+]
