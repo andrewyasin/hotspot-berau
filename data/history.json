@@ -1465,5 +1465,22 @@
     "by_level": {
       "Sedang": 9
     }
+  },
+  {
+    "date": "2026-12-02",
+    "total": 22,
+    "by_kecamatan": {
+      "TALISAYAN": 9,
+      "BIATAN": 4,
+      "KELAY": 3,
+      "SEGAH": 2,
+      "BIDUK-BIDUK": 1,
+      "GUNUNG TABUR": 1,
+      "TABALAR": 1,
+      "TELUK BAYUR": 1
+    },
+    "by_level": {
+      "Sedang": 22
+    }
   }
 ]
