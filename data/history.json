@@ -1482,5 +1482,19 @@
     "by_level": {
       "Sedang": 22
     }
+  },
+  {
+    "date": "2026-12-03",
+    "total": 9,
+    "by_kecamatan": {
+      "BIDUK-BIDUK": 2,
+      "SAMBALIUNG": 2,
+      "TABALAR": 2,
+      "TELUK BAYUR": 2,
+      "SEGAH": 1
+    },
+    "by_level": {
+      "Sedang": 9
+    }
   }
 ]
