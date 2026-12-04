@@ -1496,5 +1496,18 @@
     "by_level": {
       "Sedang": 9
     }
+  },
+  {
+    "date": "2026-12-04",
+    "total": 10,
+    "by_kecamatan": {
+      "SAMBALIUNG": 4,
+      "SEGAH": 3,
+      "TALISAYAN": 3
+    },
+    "by_level": {
+      "Sedang": 9,
+      "Tinggi": 1
+    }
   }
 ]
