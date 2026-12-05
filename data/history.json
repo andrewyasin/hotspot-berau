@@ -1509,5 +1509,18 @@
       "Sedang": 9,
       "Tinggi": 1
     }
+  },
+  {
+    "date": "2026-12-05",
+    "total": 9,
+    "by_kecamatan": {
+      "TABALAR": 4,
+      "BATU PUTIH": 2,
+      "BIATAN": 2,
+      "TALISAYAN": 1
+    },
+    "by_level": {
+      "Sedang": 9
+    }
   }
 ]
