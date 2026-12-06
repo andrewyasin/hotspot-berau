@@ -1525,12 +1525,13 @@
   },
   {
     "date": "2026-12-06",
-    "total": 1,
+    "total": 3,
     "by_kecamatan": {
+      "SAMBALIUNG": 2,
       "BIATAN": 1
     },
     "by_level": {
-      "Sedang": 1
+      "Sedang": 3
     }
   }
 ]

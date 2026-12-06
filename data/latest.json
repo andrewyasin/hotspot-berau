@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-06T04:05:03.083Z",
-  "scrapedAt": "2026-12-06T12:07:27.364741+08:00",
+  "updatedAt": "2026-12-06T14:35:04.731Z",
+  "scrapedAt": "2026-12-06T22:35:28.028315+08:00",
   "sourceDate": "2026-12-06",
-  "totalKaltim": 24,
-  "totalBerau": 1,
+  "totalKaltim": 45,
+  "totalBerau": 3,
   "points": [
     {
       "lat": 1.3921,
@@ -16,6 +16,30 @@
       "kecamatan": "BIATAN",
       "tanggal": "2026-12-06",
       "waktu": "00:43"
+    },
+    {
+      "lat": 2.0756,
+      "lon": 117.4662,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "SAMBALIUNG",
+      "tanggal": "2026-12-06",
+      "waktu": "13:26"
+    },
+    {
+      "lat": 2.0747,
+      "lon": 117.4635,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "SAMBALIUNG",
+      "tanggal": "2026-12-06",
+      "waktu": "13:26"
     }
   ]
 }
