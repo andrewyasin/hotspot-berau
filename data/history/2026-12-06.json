@@ -1,0 +1,14 @@
+[
+  {
+    "lat": 1.3921,
+    "lon": 117.8499,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "BIATAN",
+    "tanggal": "2026-12-06",
+    "waktu": "00:43"
+  }
+]
