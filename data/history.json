@@ -1533,5 +1533,15 @@
     "by_level": {
       "Sedang": 3
     }
+  },
+  {
+    "date": "2026-12-07",
+    "total": 2,
+    "by_kecamatan": {
+      "SAMBALIUNG": 2
+    },
+    "by_level": {
+      "Sedang": 2
+    }
   }
 ]
