@@ -1544,5 +1544,17 @@
     "by_level": {
       "Sedang": 7
     }
+  },
+  {
+    "date": "2026-12-08",
+    "total": 6,
+    "by_kecamatan": {
+      "SAMBALIUNG": 4,
+      "BATU PUTIH": 1,
+      "GUNUNG TABUR": 1
+    },
+    "by_level": {
+      "Sedang": 6
+    }
   }
 ]
