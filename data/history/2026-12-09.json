@@ -1,0 +1,38 @@
+[
+  {
+    "lat": 1.4824,
+    "lon": 117.2426,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "KELAY",
+    "tanggal": "2026-12-09",
+    "waktu": "00:30"
+  },
+  {
+    "lat": 2.1987,
+    "lon": 117.9313,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "PULAU DERAWAN",
+    "tanggal": "2026-12-09",
+    "waktu": "00:30"
+  },
+  {
+    "lat": 2.0939,
+    "lon": 117.6641,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "SAMBALIUNG",
+    "tanggal": "2026-12-09",
+    "waktu": "00:30"
+  }
+]

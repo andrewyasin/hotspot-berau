@@ -1556,5 +1556,17 @@
     "by_level": {
       "Sedang": 6
     }
+  },
+  {
+    "date": "2026-12-09",
+    "total": 3,
+    "by_kecamatan": {
+      "KELAY": 1,
+      "PULAU DERAWAN": 1,
+      "SAMBALIUNG": 1
+    },
+    "by_level": {
+      "Sedang": 3
+    }
   }
 ]
