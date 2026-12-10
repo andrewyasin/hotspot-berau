@@ -1,45 +1,93 @@
 {
-  "updatedAt": "2026-12-09T19:05:12.451Z",
-  "scrapedAt": "2026-12-10T03:13:10.789206+08:00",
-  "sourceDate": "2026-12-09",
-  "totalKaltim": 85,
-  "totalBerau": 3,
+  "updatedAt": "2026-12-10T11:05:03.165Z",
+  "scrapedAt": "2026-12-10T19:23:27.440433+08:00",
+  "sourceDate": "2026-12-10",
+  "totalKaltim": 87,
+  "totalBerau": 7,
   "points": [
     {
-      "lat": 1.4824,
-      "lon": 117.2426,
+      "lat": 1.1149,
+      "lon": 118.8401,
       "confidence": 8,
       "level": "sedang",
       "levelName": "Sedang",
-      "satelit": "NOAA21",
+      "satelit": "NOAA20",
       "kabupaten": "BERAU",
-      "kecamatan": "KELAY",
-      "tanggal": "2026-12-09",
-      "waktu": "00:30"
+      "kecamatan": "BIDUK-BIDUK",
+      "tanggal": "2026-12-10",
+      "waktu": "12:10"
     },
     {
-      "lat": 2.1987,
-      "lon": 117.9313,
-      "confidence": 8,
-      "level": "sedang",
-      "levelName": "Sedang",
-      "satelit": "NOAA21",
-      "kabupaten": "BERAU",
-      "kecamatan": "PULAU DERAWAN",
-      "tanggal": "2026-12-09",
-      "waktu": "00:30"
-    },
-    {
-      "lat": 2.0939,
-      "lon": 117.6641,
+      "lat": 2.0935,
+      "lon": 117.6612,
       "confidence": 8,
       "level": "sedang",
       "levelName": "Sedang",
       "satelit": "NOAA21",
       "kabupaten": "BERAU",
       "kecamatan": "SAMBALIUNG",
-      "tanggal": "2026-12-09",
-      "waktu": "00:30"
+      "tanggal": "2026-12-10",
+      "waktu": "00:13"
+    },
+    {
+      "lat": 2.0929,
+      "lon": 117.6653,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA21",
+      "kabupaten": "BERAU",
+      "kecamatan": "SAMBALIUNG",
+      "tanggal": "2026-12-10",
+      "waktu": "00:13"
+    },
+    {
+      "lat": 2.0947,
+      "lon": 117.6624,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA21",
+      "kabupaten": "BERAU",
+      "kecamatan": "SAMBALIUNG",
+      "tanggal": "2026-12-10",
+      "waktu": "00:13"
+    },
+    {
+      "lat": 2.1218,
+      "lon": 117.5884,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "SAMBALIUNG",
+      "tanggal": "2026-12-10",
+      "waktu": "01:10"
+    },
+    {
+      "lat": 1.6019,
+      "lon": 117.9633,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "AQUA",
+      "kabupaten": "BERAU",
+      "kecamatan": "TABALAR",
+      "tanggal": "2026-12-10",
+      "waktu": "14:39"
+    },
+    {
+      "lat": 1.5963,
+      "lon": 117.9591,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "AQUA",
+      "kabupaten": "BERAU",
+      "kecamatan": "TABALAR",
+      "tanggal": "2026-12-10",
+      "waktu": "14:39"
     }
   ]
 }
