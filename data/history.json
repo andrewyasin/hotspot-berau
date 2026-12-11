@@ -1580,5 +1580,21 @@
     "by_level": {
       "Sedang": 7
     }
+  },
+  {
+    "date": "2026-12-11",
+    "total": 10,
+    "by_kecamatan": {
+      "SAMBALIUNG": 3,
+      "TABALAR": 2,
+      "BATU PUTIH": 1,
+      "BIATAN": 1,
+      "BIDUK-BIDUK": 1,
+      "PULAU DERAWAN": 1,
+      "SEGAH": 1
+    },
+    "by_level": {
+      "Sedang": 10
+    }
   }
 ]
