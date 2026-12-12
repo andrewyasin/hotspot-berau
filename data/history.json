@@ -1596,5 +1596,18 @@
     "by_level": {
       "Sedang": 10
     }
+  },
+  {
+    "date": "2026-12-12",
+    "total": 11,
+    "by_kecamatan": {
+      "TELUK BAYUR": 5,
+      "SEGAH": 3,
+      "SAMBALIUNG": 2,
+      "GUNUNG TABUR": 1
+    },
+    "by_level": {
+      "Sedang": 11
+    }
   }
 ]
