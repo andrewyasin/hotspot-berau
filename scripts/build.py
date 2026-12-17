@@ -18,7 +18,13 @@ import pandas as pd
 from common import (CLEAN_DIR, DATA, HISTORY_DIR, MART_DIR, instrumen,
                     norm_kecamatan, norm_level, norm_satelit)
 
-COLS = ["tanggal", "waktu", "kecamatan", "lat", "lon", "satelit", "instrumen",
+try:                       # lapisan kampung/kelurahan bersifat opsional
+    from geo import load_desa
+    DESA = load_desa()
+except ImportError:        # shapely belum terpasang
+    DESA = None
+
+COLS = ["tanggal", "waktu", "kecamatan", "desa", "kecamatan_peta", "lat", "lon", "satelit", "instrumen",
         "sumber", "level", "confidence"]
 
 
@@ -59,6 +65,10 @@ def clean(raw):
         "kecamatan_diseragamkan": int((raw["kecamatan_raw"].astype(str) != raw["kecamatan_raw"].map(norm_kecamatan)).sum()),
         "satelit_diseragamkan": int((raw["satelit_raw"].astype(str) != raw["satelit_raw"].map(norm_satelit)).sum()),
     }
+    if DESA is not None:
+        d["desa"], d["kecamatan_peta"] = DESA.assign_with_parent(d["lon"].to_numpy(), d["lat"].to_numpy())
+    else:
+        d["desa"], d["kecamatan_peta"] = None, None
     d = d.sort_values(["tanggal", "waktu", "kecamatan"]).reset_index(drop=True)
     return d[COLS], stats
 
@@ -80,6 +90,16 @@ def make_marts(d, dates):
 
     s = d.groupby(["tanggal", "satelit"]).size().rename("n").reset_index()
     return m, s, list(all_days)
+
+
+def make_ringkas_desa(d):
+    x = d[d["desa"].notna()]
+    if x.empty:
+        return pd.DataFrame(columns=["kecamatan_peta", "desa", "titik", "hari_aktif", "pertama", "terakhir", "titik_tinggi"])
+    r = x.groupby(["kecamatan_peta", "desa"]).agg(
+        titik=("lat", "size"), hari_aktif=("tanggal", "nunique"), pertama=("tanggal", "min"),
+        terakhir=("tanggal", "max"), titik_tinggi=("level", lambda s: int((s == "Tinggi").sum()))).reset_index()
+    return r.sort_values("titik", ascending=False)
 
 
 def make_history(d, all_days):
@@ -123,7 +143,20 @@ def make_quality(d, dates, all_days, stats, hist):
     nasa_days = sorted(d.loc[d["sumber"] == "NASA", "tanggal"].unique())
     if nasa_days:
         notes.append(f"Pada {', '.join(nasa_days)} sumber data bertukar ke format NASA (skala confidence berbeda); tingkat kepercayaan memakai kolom level.")
+    batas = None
+    if DESA is not None:
+        in_poly = d["desa"].notna()
+        cmp_ = d[in_poly]
+        cocok = float((cmp_["kecamatan"] == cmp_["kecamatan_peta"]).mean()) if len(cmp_) else float("nan")
+        batas = {"kampung_kelurahan": int(len(DESA.names)), "titik_dalam_batas": int(in_poly.sum()),
+                 "titik_luar_batas": int((~in_poly).sum()), "kecamatan_cocok_persen": round(cocok * 100, 1)}
+        notes.append(f"Batas wilayah (GADM, disederhanakan) tidak identik dengan batas yang dipakai BMKG: {batas['kecamatan_cocok_persen']}% "
+                     "titik punya label kecamatan yang sama dengan peta, selisih terutama di tepi kecamatan. "
+                     "Kampung/kelurahan pada peta adalah perkiraan.")
+        if batas["titik_luar_batas"]:
+            notes.append(f"{batas['titik_luar_batas']} titik jatuh di luar batas peta (umumnya garis pantai).")
     return {
+        "batas": batas,
         "periode": {"mulai": first_day, "akhir": last_day, "hari": len(all_days), "hari_berarsip": len(dates)},
         "baris": stats,
         "satelit": sat,
@@ -148,6 +181,7 @@ def main():
     d.to_csv(os.path.join(CLEAN_DIR, "hotspot_bmkg.csv"), index=False)
     m.to_csv(os.path.join(MART_DIR, "harian_kecamatan.csv"), index=False)
     sat.to_csv(os.path.join(MART_DIR, "harian_satelit.csv"), index=False)
+    make_ringkas_desa(d).to_csv(os.path.join(MART_DIR, "ringkas_desa.csv"), index=False)
     with open(os.path.join(DATA, "history.json"), "w", encoding="utf-8") as f:
         json.dump(hist, f, ensure_ascii=False, indent=2)
     with open(os.path.join(DATA, "quality.json"), "w", encoding="utf-8") as f:
