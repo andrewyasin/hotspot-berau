@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-17T02:35:04.347Z",
-  "scrapedAt": "2026-12-17T10:40:57.428611+08:00",
+  "scrapedAt": "2026-12-17T10:59:17.990436+08:00",
   "sourceDate": "2026-12-17",
   "totalKaltim": 98,
   "totalBerau": 1,
@@ -15,7 +15,9 @@
       "kabupaten": "BERAU",
       "kecamatan": "SAMBALIUNG",
       "tanggal": "2026-12-17",
-      "waktu": "00:38"
+      "waktu": "00:38",
+      "desa": "Tanjung Perangat",
+      "kecamatan_peta": "SAMBALIUNG"
     }
   ]
 }
