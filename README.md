@@ -13,16 +13,6 @@ Live: https://andrewyasin.github.io/hotspot-berau/
 
 Dua sumber dipakai karena arsip repo ini baru dimulai 4 Sep 2026 (belum mencakup musim kemarau tahun-tahun lalu), sedangkan model butuh riwayat bertahun-tahun, yang disediakan arsip FIRMS. Model sengaja hanya memakai **NOAA-20**: di feed BMKG, SNPP berhenti muncul sejak 2 Nov 2026 dan NOAA-21 baru muncul, sehingga menghitung gabungan satelit membuat deret harian tidak sebanding.
 
-## Pemetaan ke profil lulusan (Sains Data UPN)
-
-| Profil | Bukti di repo | Status |
-|---|---|---|
-| Data Analyst | dashboard, agregasi per kecamatan/hari, laporan kualitas data, catatan keterbatasan | terpenuhi |
-| Data Engineer | pipeline terjadwal, arsip mentah tak-tertimpa, lapisan raw → clean → mart, pemeriksaan otomatis, build idempoten | terpenuhi pada skala kecil (CSV/JSON, bukan basis data skala besar) |
-| Data Scientist | model Poisson LightGBM, pembanding wajib, validasi berdasarkan waktu, log prediksi live | terpenuhi setelah arsip FIRMS terisi dan `model.py` dijalankan |
-| Machine Learning Engineer | model tersimpan, metadata, log prediksi | sebagian (tanpa serving/deployment) |
-| Intelligent System Developer | tidak ada | belum |
-
 ## Struktur
 
 ```
