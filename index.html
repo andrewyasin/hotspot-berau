@@ -117,6 +117,13 @@
   footer a{color:var(--hijau-tua);}
 
   .status-muat{font-size:13px;color:var(--arang-lembut);padding:30px 0;}
+
+  .catatan{font-size:12.5px;color:var(--arang-lembut);margin:12px 0 0;max-width:720px;}
+  .kartu-kesimpulan{background:#fff;border:1px solid var(--garis);border-left:4px solid var(--emas);border-radius:var(--radius);padding:12px 16px;font-size:14px;margin:0 0 16px;max-width:720px;}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  td.terbaik{font-weight:700;color:var(--hijau-tua);}
+  ul.daftar-catatan{margin:14px 0 0;padding-left:18px;font-size:13.5px;color:var(--arang-lembut);max-width:760px;}
+  .tabel-gulir{overflow-x:auto;}
 </style>
 </head>
 <body>
@@ -168,6 +175,44 @@
     </div>
   </section>
 
+  <section class="blok" id="sec-prediksi" hidden>
+    <h2>Prediksi risiko 7 hari</h2>
+    <p class="keterangan" id="ket-prediksi"></p>
+    <div class="grid-2">
+      <div class="chart-wrap"><canvas id="chart-prediksi"></canvas></div>
+      <div class="tabel-gulir">
+        <table>
+          <thead><tr><th>Kecamatan</th><th class="num">Perkiraan</th><th>Tingkat</th><th class="num">7 hari lalu</th></tr></thead>
+          <tbody id="tabel-prediksi"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="catatan">Perkiraan statistik jumlah deteksi satelit NOAA-20 per kecamatan, bukan prediksi kebakaran. Tingkat Sedang jika perkiraan &ge; <span id="amb-sedang"></span> titik, Tinggi jika &ge; <span id="amb-tinggi"></span> titik (persentil ke-90 hari bertitik pada data latih).</p>
+  </section>
+
+  <section class="blok" id="sec-model" hidden>
+    <h2>Evaluasi model</h2>
+    <p class="keterangan" id="ket-model"></p>
+    <div class="kartu-kesimpulan" id="kesimpulan-model"></div>
+    <div class="grid-2">
+      <div class="tabel-gulir">
+        <table>
+          <thead><tr><th>Model</th><th class="num">MAE</th><th class="num">Poisson dev.</th><th class="num">PR-AUC</th></tr></thead>
+          <tbody id="tabel-model"></tbody>
+        </table>
+      </div>
+      <div class="chart-wrap"><canvas id="chart-model"></canvas></div>
+    </div>
+    <p class="catatan">Pengujian memakai data setelah tanggal pemisah (validasi berdasarkan waktu), bukan pembagian acak. Garis menunjukkan total perkiraan 7 hari ke depan untuk seluruh Berau per tanggal data.</p>
+  </section>
+
+  <section class="blok" id="sec-kualitas">
+    <h2>Kualitas data</h2>
+    <p class="keterangan">Komposisi satelit per hari. Perubahan satelit di feed sumber mengubah jumlah harian tanpa berarti kondisi lapangan berubah.</p>
+    <div class="chart-wrap"><canvas id="chart-satelit"></canvas></div>
+    <ul class="daftar-catatan" id="catatan-kualitas"></ul>
+  </section>
+
   <section class="blok" style="border-bottom:none;">
     <h2>Data titik panas hari ini</h2>
     <p class="keterangan">Data mentah hasil penyaringan Kabupaten Berau dari API BMKG Kaltim.</p>
@@ -180,12 +225,14 @@
         <option value="Tinggi">Tinggi</option>
       </select>
     </div>
+    <div class="tabel-gulir">
     <table>
       <thead>
         <tr><th>Kecamatan</th><th>Jam (WITA)</th><th>Tingkat</th><th>Satelit</th><th>Koordinat</th></tr>
       </thead>
       <tbody id="tabel-body"></tbody>
     </table>
+    </div>
   </section>
 
 </main>
@@ -193,6 +240,7 @@
 <footer>
   Data bersumber dari <a href="https://kaltim.bmkg.go.id/koordinat-hotspot" target="_blank" rel="noopener">BMKG Wilayah III Kalimantan Timur</a>, disaring khusus untuk Kabupaten Berau.
   Titik panas satelit adalah indikasi awal, bukan konfirmasi kebakaran di lapangan &mdash; verifikasi lanjutan dilakukan oleh BPBD/Manggala Agni setempat.
+  Prediksi memakai <a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener">NASA FIRMS</a> (VIIRS NOAA-20) dan cuaca dari <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.
   Diperbarui otomatis secara berkala.
 </footer>
 
@@ -217,6 +265,7 @@ async function muatData(){
   renderTren(history);
   renderKecamatan(latest.points);
   renderTabel(latest.points);
+  muatTambahan(history);
 }
 
 function renderHero(latest){
@@ -341,6 +390,87 @@ function gambarBaris(points){
       <td>${p.satelit}</td>
       <td>${p.lat.toFixed(4)}, ${p.lon.toFixed(4)}</td>
     </tr>`).join('');
+}
+
+
+const WARNA_SAT = { NOAA20:'#1B7A3A', SNPP:'#1E9BD7', NOAA21:'#FFC72C', AQUA:'#8A9A90', TERRA:'#55625A', MODIS:'#C9D1CB' };
+const WARNA_TINGKAT = { Rendah:'#3CB043', Sedang:'#F5C518', Tinggi:'#E4402E' };
+
+async function ambil(url){
+  try{ const r = await fetch(url, {cache:'no-cache'}); return r.ok ? await r.json() : null; }
+  catch(e){ return null; }
+}
+
+async function muatTambahan(history){
+  renderKualitas(history, await ambil('data/quality.json'));
+  const [pred, met] = await Promise.all([ambil('data/prediksi.json'), ambil('data/model/metrics.json')]);
+  if(pred) renderPrediksi(pred);
+  if(met) renderModel(met);
+}
+
+function renderKualitas(history, q){
+  const sats = ['NOAA20','SNPP','NOAA21','AQUA','TERRA','MODIS'].filter(k => history.some(h => (h.by_satelit||{})[k]));
+  new Chart(document.getElementById('chart-satelit'), {
+    type:'bar',
+    data:{ labels: history.map(h => h.date.slice(5)),
+           datasets: sats.map(k => ({ label:k, data: history.map(h => (h.by_satelit||{})[k]||0), backgroundColor: WARNA_SAT[k], stack:'s' })) },
+    options:{ responsive:true, maintainAspectRatio:false,
+      scales:{ x:{stacked:true}, y:{stacked:true, beginAtZero:true, ticks:{precision:0}} },
+      plugins:{ legend:{ position:'bottom', labels:{boxWidth:12} } } }
+  });
+  const ul = document.getElementById('catatan-kualitas');
+  (q && q.catatan || []).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
+}
+
+function renderPrediksi(p){
+  document.getElementById('sec-prediksi').hidden = false;
+  document.getElementById('ket-prediksi').textContent =
+    `Perkiraan jumlah titik panas per kecamatan pada ${p.periode[0]} s.d. ${p.periode[1]}, dihitung dari data hingga ${p.data_hingga}.`;
+  document.getElementById('amb-sedang').textContent = p.ambang.sedang_min;
+  document.getElementById('amb-tinggi').textContent = p.ambang.tinggi_min.toFixed(1);
+  const items = p.items;
+  document.getElementById('tabel-prediksi').innerHTML = items.map(i => `
+    <tr><td>${i.kecamatan}</td><td class="num">${i.pred_7d.toFixed(1)}</td>
+    <td><span class="pill ${i.tingkat.toLowerCase()}">${i.tingkat}</span></td>
+    <td class="num">${i.titik_7_hari_terakhir}</td></tr>`).join('');
+  new Chart(document.getElementById('chart-prediksi'), {
+    type:'bar',
+    data:{ labels: items.map(i => i.kecamatan),
+           datasets:[{ data: items.map(i => i.pred_7d), backgroundColor: items.map(i => WARNA_TINGKAT[i.tingkat]) }] },
+    options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+              scales:{ x:{ beginAtZero:true } } }
+  });
+}
+
+function renderModel(m){
+  document.getElementById('sec-model').hidden = false;
+  document.getElementById('ket-model').textContent =
+    `Dilatih ${m.latih.mulai} s.d. ${m.latih.akhir}; diuji ${m.uji.mulai} s.d. ${m.uji.akhir} (${m.uji.baris} baris kecamatan-hari).`;
+  const rows = m.metrik;
+  const best = { MAE: Math.min(...rows.map(r => r.MAE)), PoissonDeviance: Math.min(...rows.map(r => r.PoissonDeviance)),
+                 PR_AUC: Math.max(...rows.map(r => r.PR_AUC)) };
+  const cell = (v, b, d) => `<td class="num ${Math.abs(v-b)<1e-9?'terbaik':''}">${v.toFixed(d)}</td>`;
+  document.getElementById('tabel-model').innerHTML = rows.map(r =>
+    `<tr><td>${r.model}</td>${cell(r.MAE,best.MAE,3)}${cell(r.PoissonDeviance,best.PoissonDeviance,3)}${cell(r.PR_AUC,best.PR_AUC,3)}</tr>`).join('');
+  const mod = rows[rows.length-1];
+  const menang = [mod.MAE===best.MAE, mod.PoissonDeviance===best.PoissonDeviance, mod.PR_AUC===best.PR_AUC].filter(Boolean).length;
+  document.getElementById('kesimpulan-model').textContent =
+    `Model terbaik pada ${menang} dari 3 metrik dibanding pembanding sederhana (nol, persistensi, klimatologi). ` +
+    (menang===3 ? 'Selisih perlu dibaca bersama keterbatasan data satu sensor dan beberapa musim kemarau.'
+                : 'Pada metrik lain pembanding sederhana setara atau lebih baik, jadi model ini belum layak diklaim unggul secara umum.');
+  const s = m.seri_uji;
+  new Chart(document.getElementById('chart-model'), {
+    type:'line',
+    data:{ labels: s.tanggal,
+      datasets:[
+        {label:'Aktual', data:s.aktual, borderColor:'#1F2A22', borderWidth:1.5, pointRadius:0},
+        {label:'Model', data:s.model, borderColor:'#2FA24A', borderWidth:1.5, pointRadius:0},
+        {label:'Persistensi', data:s.persistensi, borderColor:'#1E9BD7', borderWidth:1, pointRadius:0, borderDash:[4,3]},
+        {label:'Klimatologi', data:s.klimatologi, borderColor:'#C99A00', borderWidth:1, pointRadius:0, borderDash:[2,3]} ] },
+    options:{ responsive:true, maintainAspectRatio:false, interaction:{mode:'index', intersect:false},
+      scales:{ x:{ ticks:{ maxTicksLimit:8 } }, y:{ beginAtZero:true } },
+      plugins:{ legend:{ position:'bottom', labels:{boxWidth:12} } } }
+  });
 }
 
 muatData().catch(err => {
