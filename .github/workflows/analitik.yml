@@ -1,0 +1,69 @@
+name: Prediksi harian (FIRMS + cuaca + model)
+
+# Aktif hanya jika secret FIRMS_MAP_KEY diisi dan models/model.joblib sudah ada (lihat README, "Lapisan prediksi").
+on:
+  schedule:
+    - cron: '30 21 * * *'      # 05:30 WITA; hari WITA sebelumnya sudah lengkap
+  workflow_dispatch:
+    inputs:
+      latih:
+        description: 'Latih ulang model sebelum memprediksi'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commit
+  cancel-in-progress: false
+
+jobs:
+  prediksi:
+    runs-on: ubuntu-latest
+    env:
+      FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Periksa prasyarat
+        id: cek
+        run: |
+          if [ -z "$FIRMS_MAP_KEY" ] || [ ! -f data/boundary/kecamatan_berau.geojson ] || [ ! -d data/raw/firms/NOAA20 ]; then
+            echo "Prasyarat belum lengkap (secret, batas kecamatan, atau arsip FIRMS). Dilewati."
+            echo "siap=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "siap=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.cek.outputs.siap == 'true'
+        run: pip install -r requirements.txt
+
+      - if: steps.cek.outputs.siap == 'true'
+        name: Ambil data terbaru
+        run: |
+          python scripts/firms.py live
+          python scripts/weather.py
+
+      - if: steps.cek.outputs.siap == 'true' && inputs.latih
+        name: Latih ulang model
+        run: python scripts/model.py
+
+      - if: steps.cek.outputs.siap == 'true'
+        name: Prediksi
+        run: python scripts/predict.py
+
+      - if: steps.cek.outputs.siap == 'true'
+        name: Commit
+        run: |
+          git config user.name "hotspot-berau-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/ models/
+          git diff --quiet --cached || git commit -m "chore: prediksi $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git pull --rebase
+          git push
