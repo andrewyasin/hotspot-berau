@@ -24,7 +24,7 @@ jobs:
           python-version: '3.11'
           cache: pip
 
-      - run: pip install pandas
+      - run: pip install pandas shapely
 
       - name: Scrape (gabung ke arsip harian)
         run: python scripts/scrape.py
