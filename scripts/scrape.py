@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """
-Scraper titik panas (hotspot) BMKG Kaltim -> filter Kabupaten Berau.
+Scraper titik panas BMKG Kaltim -> filter Kabupaten Berau.
 
 Sumber data: https://kaltim.bmkg.go.id/api/koordinat-hotspot
-Output:
-  data/latest.json        -> snapshot terbaru (poin-poin hotspot di Berau saat ini)
-  data/history.json       -> ringkasan harian (upsert per tanggal), untuk grafik tren
-  data/history/<tanggal>.json -> arsip mentah poin per hari (opsional, untuk drill-down)
+Keluaran:
+  data/latest.json            snapshot terbaru (titik panas Berau saat ini, nama sudah diseragamkan)
+  data/history/<tanggal>.json arsip mentah per hari. DIGABUNG (bukan ditimpa) dengan arsip yang sudah ada,
+                              sehingga titik yang sempat terekam tidak hilang bila API kemudian mengirim daftar lebih pendek.
+Setelah itu build.py dijalankan (lewat workflow) untuk membangun ulang history.json, data bersih, dan mart.
 
 Dijalankan berkala oleh GitHub Actions (lihat .github/workflows/scrape.yml).
 """
@@ -14,76 +15,56 @@ import json
 import os
 import sys
 import urllib.request
-from datetime import datetime, timezone, timedelta
+from datetime import datetime
+
+from common import (DATA, HISTORY_DIR, WITA, norm_kecamatan, norm_level,
+                    norm_satelit)
 
 API_URL = "https://kaltim.bmkg.go.id/api/koordinat-hotspot"
 KABUPATEN_TARGET = "BERAU"
-WITA = timezone(timedelta(hours=8))
-
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_DIR = os.path.join(BASE_DIR, "data")
-HISTORY_DIR = os.path.join(DATA_DIR, "history")
-LATEST_PATH = os.path.join(DATA_DIR, "latest.json")
-HISTORY_SUMMARY_PATH = os.path.join(DATA_DIR, "history.json")
+LATEST_PATH = os.path.join(DATA, "latest.json")
 
 
 def fetch_data(source_path=None):
-    """Ambil data dari API BMKG. source_path dipakai untuk testing offline."""
+    """Ambil data dari API BMKG. source_path dipakai untuk uji offline."""
     if source_path:
         with open(source_path, "r", encoding="utf-8") as f:
             return json.load(f)
-
     req = urllib.request.Request(
-        API_URL,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; hotspot-berau-bot/1.0)"},
-    )
+        API_URL, headers={"User-Agent": "Mozilla/5.0 (compatible; hotspot-berau-bot/1.0)"})
     with urllib.request.urlopen(req, timeout=30) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
 def filter_berau(raw):
-    points = raw.get("points", [])
-    return [p for p in points if str(p.get("kabupaten", "")).strip().upper() == KABUPATEN_TARGET]
+    return [p for p in raw.get("points", [])
+            if str(p.get("kabupaten", "")).strip().upper() == KABUPATEN_TARGET]
 
 
-def summarize(points, tanggal):
-    by_kecamatan = {}
-    by_level = {}
-    for p in points:
-        kec = p.get("kecamatan", "TIDAK DIKETAHUI")
-        lvl = p.get("levelName", p.get("level", "Tidak diketahui"))
-        by_kecamatan[kec] = by_kecamatan.get(kec, 0) + 1
-        by_level[lvl] = by_level.get(lvl, 0) + 1
-
-    return {
-        "date": tanggal,
-        "total": len(points),
-        "by_kecamatan": dict(sorted(by_kecamatan.items(), key=lambda kv: -kv[1])),
-        "by_level": by_level,
-    }
+def point_key(p):
+    return (p.get("lat"), p.get("lon"), p.get("tanggal"), p.get("waktu"), norm_satelit(p.get("satelit")))
 
 
-def load_json_or_default(path, default):
-    if os.path.exists(path):
-        with open(path, "r", encoding="utf-8") as f:
-            return json.load(f)
-    return default
+def merge_points(old, new):
+    """Gabungkan dua daftar titik tanpa duplikat. Titik lama tidak pernah dibuang."""
+    seen = {point_key(p): p for p in old}
+    for p in new:
+        seen.setdefault(point_key(p), p)
+    return sorted(seen.values(), key=lambda p: (str(p.get("waktu")), str(p.get("kecamatan")), p.get("lat")))
 
 
-def upsert_history_summary(day_summary):
-    history = load_json_or_default(HISTORY_SUMMARY_PATH, [])
-    history = [h for h in history if h.get("date") != day_summary["date"]]
-    history.append(day_summary)
-    history.sort(key=lambda h: h["date"])
-    with open(HISTORY_SUMMARY_PATH, "w", encoding="utf-8") as f:
-        json.dump(history, f, ensure_ascii=False, indent=2)
-    return history
+def display_point(p):
+    """Versi seragam untuk dashboard (arsip mentah tetap apa adanya)."""
+    q = dict(p)
+    q["kecamatan"] = norm_kecamatan(p.get("kecamatan"))
+    q["satelit"] = norm_satelit(p.get("satelit"))
+    q["levelName"] = norm_level(p)
+    q["kabupaten"] = KABUPATEN_TARGET
+    return q
 
 
 def main():
     source_path = sys.argv[1] if len(sys.argv) > 1 else None
-
-    os.makedirs(DATA_DIR, exist_ok=True)
     os.makedirs(HISTORY_DIR, exist_ok=True)
 
     raw = fetch_data(source_path)
@@ -102,18 +83,22 @@ def main():
         "sourceDate": tanggal,
         "totalKaltim": raw.get("total", len(raw.get("points", []))),
         "totalBerau": len(berau_points),
-        "points": berau_points,
+        "points": [display_point(p) for p in berau_points],
     }
     with open(LATEST_PATH, "w", encoding="utf-8") as f:
         json.dump(latest_payload, f, ensure_ascii=False, indent=2)
 
-    with open(os.path.join(HISTORY_DIR, f"{tanggal}.json"), "w", encoding="utf-8") as f:
-        json.dump(berau_points, f, ensure_ascii=False, indent=2)
+    day_path = os.path.join(HISTORY_DIR, f"{tanggal}.json")
+    old = []
+    if os.path.exists(day_path):
+        with open(day_path, "r", encoding="utf-8") as f:
+            old = json.load(f)
+    merged = merge_points(old, berau_points)
+    with open(day_path, "w", encoding="utf-8") as f:
+        json.dump(merged, f, ensure_ascii=False, indent=2)
 
-    day_summary = summarize(berau_points, tanggal)
-    upsert_history_summary(day_summary)
-
-    print(f"[OK] {tanggal}: {len(berau_points)} titik panas di Berau (dari {latest_payload['totalKaltim']} se-Kaltim)")
+    print(f"[OK] {tanggal}: {len(berau_points)} titik dari API, arsip hari ini {len(merged)} titik "
+          f"(sebelumnya {len(old)}), se-Kaltim {latest_payload['totalKaltim']}")
 
 
 if __name__ == "__main__":
