@@ -20,6 +20,12 @@ from datetime import datetime
 from common import (DATA, HISTORY_DIR, WITA, norm_kecamatan, norm_level,
                     norm_satelit)
 
+try:                       # nama kampung/kelurahan dari batas peta; opsional
+    from geo import load_desa
+    DESA = load_desa()
+except ImportError:
+    DESA = None
+
 API_URL = "https://kaltim.bmkg.go.id/api/koordinat-hotspot"
 KABUPATEN_TARGET = "BERAU"
 LATEST_PATH = os.path.join(DATA, "latest.json")
@@ -63,6 +69,16 @@ def display_point(p):
     return q
 
 
+def enrich_desa(points):
+    """Tambahkan 'desa' (kampung/kelurahan menurut batas peta) dan 'kecamatan_peta' pada titik tampilan."""
+    if DESA is None or not points:
+        return points
+    desa, kec = DESA.assign_with_parent([p["lon"] for p in points], [p["lat"] for p in points])
+    for p, d, k in zip(points, desa, kec):
+        p["desa"], p["kecamatan_peta"] = d, k
+    return points
+
+
 def main():
     source_path = sys.argv[1] if len(sys.argv) > 1 else None
     os.makedirs(HISTORY_DIR, exist_ok=True)
@@ -83,7 +99,7 @@ def main():
         "sourceDate": tanggal,
         "totalKaltim": raw.get("total", len(raw.get("points", []))),
         "totalBerau": len(berau_points),
-        "points": [display_point(p) for p in berau_points],
+        "points": enrich_desa([display_point(p) for p in berau_points]),
     }
     with open(LATEST_PATH, "w", encoding="utf-8") as f:
         json.dump(latest_payload, f, ensure_ascii=False, indent=2)
