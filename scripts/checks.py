@@ -30,6 +30,8 @@ check(d.lat.between(-1, 4).all() and d.lon.between(115, 120).all(), "koordinat d
 check(d.kecamatan.eq(d.kecamatan.str.upper().str.strip()).all(), "nama kecamatan belum seragam")
 check(not d.satelit.str.contains("NASA", na=False).any(), "nama satelit masih memuat awalan NASA")
 check(d.tanggal.is_monotonic_increasing, "data bersih tidak terurut menurut tanggal")
+if d["desa"].notna().any():
+    check(d["desa"].notna().mean() > 0.97, "kurang dari 97% titik berada di dalam batas desa peta (periksa berkas batas)")
 
 if errors:
     print("[checks] GAGAL:\n - " + "\n - ".join(errors))
