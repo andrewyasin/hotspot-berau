@@ -22,7 +22,7 @@ scripts/
   build.py           arsip -> data/clean, data/mart, data/history.json, data/quality.json
   checks.py          pemeriksaan kualitas; gagal = tidak dipublikasikan
   geo.py             pemberian nama kecamatan pada koordinat (shapely)
-  prepare_boundary.py  sekali jalan: batas kecamatan dari GADM
+  prepare_boundary.py  sekali jalan: batas desa/kecamatan/kabupaten dari berkas desa format GADM
   firms.py           arsip FIRMS NOAA-20 (live + backfill)
   weather.py         cuaca harian Open-Meteo per kecamatan
   features.py        deret harian + fitur
@@ -30,6 +30,7 @@ scripts/
   predict.py         prediksi -> data/prediksi.json, data/log/prediksi_log.csv
 data/
   history/           arsip mentah BMKG per hari
+  boundary/          batas kabupaten, kecamatan, kampung/kelurahan (GeoJSON)
   clean/ mart/       data bersih dan mart (dibangun ulang dari arsip)
   quality.json       laporan kualitas yang tampil di dashboard
 index.html           dashboard (Leaflet + Chart.js)
@@ -39,7 +40,7 @@ index.html           dashboard (Leaflet + Chart.js)
 ## Menjalankan lapisan pemantauan
 
 ```bash
-pip install pandas
+pip install pandas shapely
 python scripts/scrape.py          # ambil data BMKG; uji offline: python scripts/scrape.py scripts/sample_response.json
 python scripts/build.py && python scripts/checks.py
 ```
@@ -49,7 +50,7 @@ python scripts/build.py && python scripts/checks.py
 Dikerjakan sekali di komputer lokal, lalu di-push.
 
 1. `pip install -r requirements.txt`
-2. **Batas kecamatan.** Unduh `gadm41_IDN_3.json.zip` (GADM, Indonesia level 3), ekstrak, lalu `python scripts/prepare_boundary.py gadm41_IDN_3.json`. Cocokkan daftar kecamatan yang tercetak dengan nama di data BMKG. Cek lisensi GADM (non-komersial) untuk dokumen resmi.
+2. **Batas kecamatan** sudah tersedia di `data/boundary/` (lihat "Batas wilayah"), tidak perlu diunduh lagi.
 3. **Kunci FIRMS** gratis: https://firms.modaps.eosdis.nasa.gov/api/map_key → `export FIRMS_MAP_KEY=...`
 4. **Riwayat.** Cek rentang tersedia: `python scripts/firms.py avail`, lalu
    ```bash
@@ -63,6 +64,15 @@ Dikerjakan sekali di komputer lokal, lalu di-push.
 ### Membaca hasil model
 
 Model hanya layak diklaim berguna jika MAE dan Poisson deviance lebih baik dari **ketiga** pembanding dan PR-AUC lebih tinggi dari persistensi/klimatologi. Hotspot sangat musiman, jadi model yang hanya "membaca kalender" bisa tampak bagus; itulah gunanya pembanding klimatologi. Jika selisihnya kecil, laporkan apa adanya. Dashboard menuliskan kesimpulan ini secara otomatis dari angka metrik.
+
+## Batas wilayah
+
+Peta menampilkan tiga tingkat batas: kabupaten, kecamatan (13), dan kampung/kelurahan (109 poligon), dengan isi warna kampung/kelurahan menurut jumlah titik hari ini. API BMKG hanya memberi nama kabupaten dan kecamatan, jadi nama kampung/kelurahan pada titik dihitung di sini dengan mencocokkan koordinat ke poligon (`scripts/geo.py`).
+
+- Sumber: GADM (via [indonesia-geojson-archive](https://github.com/fahadh4ilyas/indonesia-geojson-archive), MIT untuk pembungkusnya; data tetap berlisensi GADM, non-komersial, wajib atribusi). Poligon kecamatan dan kabupaten digabung dari poligon desa agar ketiganya bersarang rapi.
+- Kualitas: batas ini generalisasi (sekitar 25 titik per desa), bukan batas administrasi resmi. Pada data 67 hari, label kecamatan BMKG sama dengan peta hanya 93,1% (selisih di tepi wilayah), dan 26 titik jatuh di luar batas (garis pantai). Nama kampung/kelurahan pada titik dekat batas adalah perkiraan. Data ini tidak membedakan desa/kampung dan kelurahan, dan jumlah poligon (109) perlu dicocokkan dengan daftar resmi terbaru Pemkab Berau.
+- Mengganti dengan batas resmi (BIG/Bappeda/Pemprov Kaltim): siapkan GeoJSON dengan properti yang sama (`desa`, `kecamatan` huruf besar, `lat`, `lon` untuk label), timpa tiga berkas di `data/boundary/` atau jalankan ulang `prepare_boundary.py` pada sumber format GADM, lalu `python scripts/build.py`.
+- Hasil per kampung/kelurahan: `data/mart/ringkas_desa.csv` dan kolom `desa` pada `data/clean/hotspot_bmkg.csv`.
 
 ## Catatan data (temuan audit)
 
