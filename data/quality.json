@@ -1,0 +1,67 @@
+{
+  "periode": {
+    "mulai": "2026-09-04",
+    "akhir": "2026-11-09",
+    "hari": 67,
+    "hari_berarsip": 67
+  },
+  "baris": {
+    "mentah": 5686,
+    "setelah_dedup": 5686,
+    "kecamatan_diseragamkan": 123,
+    "satelit_diseragamkan": 123
+  },
+  "satelit": {
+    "AQUA": {
+      "instrumen": "MODIS",
+      "titik": 477,
+      "hari_aktif": 37,
+      "pertama": "2026-09-04",
+      "terakhir": "2026-11-09"
+    },
+    "MODIS": {
+      "instrumen": "MODIS",
+      "titik": 24,
+      "hari_aktif": 2,
+      "pertama": "2026-09-17",
+      "terakhir": "2026-09-18"
+    },
+    "NOAA20": {
+      "instrumen": "VIIRS",
+      "titik": 2399,
+      "hari_aktif": 65,
+      "pertama": "2026-09-04",
+      "terakhir": "2026-11-09"
+    },
+    "NOAA21": {
+      "instrumen": "VIIRS",
+      "titik": 76,
+      "hari_aktif": 8,
+      "pertama": "2026-11-02",
+      "terakhir": "2026-11-09"
+    },
+    "SNPP": {
+      "instrumen": "VIIRS",
+      "titik": 2453,
+      "hari_aktif": 55,
+      "pertama": "2026-09-04",
+      "terakhir": "2026-11-01"
+    },
+    "TERRA": {
+      "instrumen": "MODIS",
+      "titik": 257,
+      "hari_aktif": 32,
+      "pertama": "2026-09-04",
+      "terakhir": "2026-11-04"
+    }
+  },
+  "hari_kosong": [
+    "2026-09-16"
+  ],
+  "catatan": [
+    "NOAA21 baru muncul sejak 2026-11-02.",
+    "SNPP tidak muncul lagi sejak 2026-11-01; jumlah harian sebelum dan sesudah tanggal ini tidak sebanding.",
+    "Hari dengan 0 titik (perlu diverifikasi, bisa berupa celah sumber data): 2026-09-16.",
+    "Pada 2026-09-17, 2026-09-18 sumber data bertukar ke format NASA (skala confidence berbeda); tingkat kepercayaan memakai kolom level."
+  ]
+}
