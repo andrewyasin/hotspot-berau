@@ -19,6 +19,12 @@
       "Sedang": 65,
       "Tinggi": 21,
       "Rendah": 11
+    },
+    "by_satelit": {
+      "SNPP": 65,
+      "NOAA20": 20,
+      "TERRA": 11,
+      "AQUA": 1
     }
   },
   {
@@ -41,6 +47,12 @@
       "Sedang": 348,
       "Tinggi": 44,
       "Rendah": 8
+    },
+    "by_satelit": {
+      "SNPP": 222,
+      "NOAA20": 110,
+      "TERRA": 43,
+      "AQUA": 25
     }
   },
   {
@@ -49,8 +61,8 @@
     "by_kecamatan": {
       "SEGAH": 106,
       "PULAU DERAWAN": 40,
-      "KELAY": 16,
       "TALISAYAN": 16,
+      "KELAY": 16,
       "TABALAR": 10,
       "SAMBALIUNG": 9,
       "GUNUNG TABUR": 6,
@@ -60,8 +72,13 @@
     },
     "by_level": {
       "Sedang": 207,
-      "Rendah": 2,
-      "Tinggi": 7
+      "Tinggi": 7,
+      "Rendah": 2
+    },
+    "by_satelit": {
+      "NOAA20": 102,
+      "SNPP": 94,
+      "AQUA": 20
     }
   },
   {
@@ -83,6 +100,12 @@
       "Sedang": 361,
       "Rendah": 14,
       "Tinggi": 9
+    },
+    "by_satelit": {
+      "SNPP": 189,
+      "NOAA20": 171,
+      "TERRA": 18,
+      "AQUA": 6
     }
   },
   {
@@ -96,14 +119,20 @@
       "GUNUNG TABUR": 13,
       "TELUK BAYUR": 13,
       "TABALAR": 4,
-      "BATU PUTIH": 2,
       "TALISAYAN": 2,
+      "BATU PUTIH": 2,
       "BIDUK-BIDUK": 1
     },
     "by_level": {
       "Sedang": 217,
-      "Tinggi": 23,
-      "Rendah": 48
+      "Rendah": 48,
+      "Tinggi": 23
+    },
+    "by_satelit": {
+      "NOAA20": 137,
+      "SNPP": 91,
+      "AQUA": 57,
+      "TERRA": 3
     }
   },
   {
@@ -122,8 +151,14 @@
     },
     "by_level": {
       "Sedang": 45,
-      "Tinggi": 1,
-      "Rendah": 4
+      "Rendah": 4,
+      "Tinggi": 1
+    },
+    "by_satelit": {
+      "SNPP": 39,
+      "NOAA20": 9,
+      "AQUA": 1,
+      "TERRA": 1
     }
   },
   {
@@ -143,8 +178,14 @@
     },
     "by_level": {
       "Sedang": 134,
-      "Rendah": 3,
-      "Tinggi": 10
+      "Tinggi": 10,
+      "Rendah": 3
+    },
+    "by_satelit": {
+      "SNPP": 62,
+      "NOAA20": 47,
+      "TERRA": 27,
+      "AQUA": 11
     }
   },
   {
@@ -159,12 +200,17 @@
       "BIATAN": 4,
       "TABALAR": 4,
       "BIDUK-BIDUK": 3,
-      "BATU PUTIH": 2,
-      "TELUK BAYUR": 2
+      "TELUK BAYUR": 2,
+      "BATU PUTIH": 2
     },
     "by_level": {
       "Sedang": 154,
       "Tinggi": 16
+    },
+    "by_satelit": {
+      "SNPP": 90,
+      "NOAA20": 64,
+      "AQUA": 16
     }
   },
   {
@@ -177,8 +223,8 @@
       "KELAY": 26,
       "SAMBALIUNG": 15,
       "BIDUK-BIDUK": 10,
-      "BIATAN": 8,
       "GUNUNG TABUR": 8,
+      "BIATAN": 8,
       "SEGAH": 5,
       "TELUK BAYUR": 1
     },
@@ -186,6 +232,11 @@
       "Sedang": 138,
       "Tinggi": 16,
       "Rendah": 5
+    },
+    "by_satelit": {
+      "SNPP": 89,
+      "NOAA20": 59,
+      "TERRA": 11
     }
   },
   {
@@ -206,8 +257,14 @@
     },
     "by_level": {
       "Sedang": 247,
-      "Tinggi": 33,
-      "Rendah": 47
+      "Rendah": 47,
+      "Tinggi": 33
+    },
+    "by_satelit": {
+      "NOAA20": 141,
+      "SNPP": 107,
+      "AQUA": 73,
+      "TERRA": 6
     }
   },
   {
@@ -230,6 +287,12 @@
       "Sedang": 244,
       "Rendah": 21,
       "Tinggi": 9
+    },
+    "by_satelit": {
+      "NOAA20": 144,
+      "SNPP": 110,
+      "TERRA": 13,
+      "AQUA": 7
     }
   },
   {
@@ -252,49 +315,66 @@
       "Sedang": 216,
       "Tinggi": 30,
       "Rendah": 8
+    },
+    "by_satelit": {
+      "SNPP": 115,
+      "NOAA20": 88,
+      "TERRA": 48,
+      "AQUA": 3
     }
   },
   {
     "date": "2026-09-16",
     "total": 0,
     "by_kecamatan": {},
-    "by_level": {}
+    "by_level": {},
+    "by_satelit": {}
   },
   {
     "date": "2026-09-17",
     "total": 70,
     "by_kecamatan": {
-      "Pulau Derawan": 48,
-      "Talisayan": 13,
-      "Biatan": 3,
-      "Tabalar": 3,
-      "Gunung Tabur": 2,
-      "Sambaliung": 1
+      "PULAU DERAWAN": 48,
+      "TALISAYAN": 13,
+      "BIATAN": 3,
+      "TABALAR": 3,
+      "GUNUNG TABUR": 2,
+      "SAMBALIUNG": 1
     },
     "by_level": {
-      "Rendah": 3,
       "Sedang": 58,
-      "Tinggi": 9
+      "Tinggi": 9,
+      "Rendah": 3
+    },
+    "by_satelit": {
+      "SNPP": 51,
+      "MODIS": 10,
+      "NOAA20": 9
     }
   },
   {
     "date": "2026-09-18",
     "total": 53,
     "by_kecamatan": {
-      "Pulau Derawan": 15,
-      "Biduk-Biduk": 10,
-      "Tabalar": 8,
-      "Gunung Tabur": 7,
-      "Batu Putih": 5,
-      "Talisayan": 3,
-      "Biatan": 3,
-      "Sambaliung": 1,
-      "Kelay": 1
+      "PULAU DERAWAN": 15,
+      "BIDUK-BIDUK": 10,
+      "TABALAR": 8,
+      "GUNUNG TABUR": 7,
+      "BATU PUTIH": 5,
+      "BIATAN": 3,
+      "TALISAYAN": 3,
+      "SAMBALIUNG": 1,
+      "KELAY": 1
     },
     "by_level": {
-      "Rendah": 1,
       "Sedang": 51,
-      "Tinggi": 1
+      "Tinggi": 1,
+      "Rendah": 1
+    },
+    "by_satelit": {
+      "SNPP": 28,
+      "MODIS": 14,
+      "NOAA20": 11
     }
   },
   {
@@ -317,6 +397,12 @@
       "Sedang": 143,
       "Rendah": 20,
       "Tinggi": 3
+    },
+    "by_satelit": {
+      "NOAA20": 124,
+      "SNPP": 34,
+      "AQUA": 7,
+      "TERRA": 1
     }
   },
   {
@@ -336,6 +422,11 @@
       "Sedang": 68,
       "Rendah": 5,
       "Tinggi": 5
+    },
+    "by_satelit": {
+      "SNPP": 59,
+      "NOAA20": 16,
+      "TERRA": 3
     }
   },
   {
@@ -347,8 +438,8 @@
       "SEGAH": 15,
       "TALISAYAN": 14,
       "SAMBALIUNG": 7,
-      "BIDUK-BIDUK": 6,
       "GUNUNG TABUR": 6,
+      "BIDUK-BIDUK": 6,
       "BIATAN": 3,
       "BATU PUTIH": 2,
       "TABALAR": 1
@@ -357,6 +448,12 @@
       "Sedang": 102,
       "Tinggi": 11,
       "Rendah": 4
+    },
+    "by_satelit": {
+      "SNPP": 47,
+      "AQUA": 37,
+      "NOAA20": 32,
+      "TERRA": 1
     }
   },
   {
@@ -375,8 +472,14 @@
     },
     "by_level": {
       "Sedang": 168,
-      "Rendah": 1,
-      "Tinggi": 3
+      "Tinggi": 3,
+      "Rendah": 1
+    },
+    "by_satelit": {
+      "SNPP": 93,
+      "NOAA20": 73,
+      "AQUA": 4,
+      "TERRA": 2
     }
   },
   {
@@ -388,15 +491,21 @@
       "TALISAYAN": 13,
       "SAMBALIUNG": 9,
       "KELAY": 8,
-      "BATU PUTIH": 4,
-      "BIATAN": 4,
+      "GUNUNG TABUR": 4,
       "BIDUK-BIDUK": 4,
-      "GUNUNG TABUR": 4
+      "BATU PUTIH": 4,
+      "BIATAN": 4
     },
     "by_level": {
       "Sedang": 78,
       "Rendah": 2,
       "Tinggi": 1
+    },
+    "by_satelit": {
+      "NOAA20": 39,
+      "SNPP": 38,
+      "AQUA": 3,
+      "TERRA": 1
     }
   },
   {
@@ -417,6 +526,12 @@
       "Sedang": 98,
       "Rendah": 9,
       "Tinggi": 3
+    },
+    "by_satelit": {
+      "NOAA20": 71,
+      "SNPP": 25,
+      "AQUA": 12,
+      "TERRA": 2
     }
   },
   {
@@ -430,14 +545,19 @@
       "SEGAH": 12,
       "BIATAN": 8,
       "BATU PUTIH": 2,
-      "BIDUK-BIDUK": 1,
       "GUNUNG TABUR": 1,
+      "BIDUK-BIDUK": 1,
       "PULAU DERAWAN": 1
     },
     "by_level": {
       "Sedang": 116,
-      "Tinggi": 4,
-      "Rendah": 11
+      "Rendah": 11,
+      "Tinggi": 4
+    },
+    "by_satelit": {
+      "NOAA20": 65,
+      "SNPP": 61,
+      "TERRA": 5
     }
   },
   {
@@ -459,6 +579,11 @@
       "Sedang": 153,
       "Tinggi": 9,
       "Rendah": 1
+    },
+    "by_satelit": {
+      "SNPP": 71,
+      "NOAA20": 64,
+      "AQUA": 28
     }
   },
   {
@@ -479,6 +604,11 @@
     "by_level": {
       "Sedang": 142,
       "Tinggi": 12
+    },
+    "by_satelit": {
+      "SNPP": 86,
+      "NOAA20": 60,
+      "TERRA": 8
     }
   },
   {
@@ -498,6 +628,11 @@
     },
     "by_level": {
       "Sedang": 99
+    },
+    "by_satelit": {
+      "NOAA20": 65,
+      "SNPP": 30,
+      "TERRA": 4
     }
   },
   {
@@ -519,6 +654,12 @@
       "Sedang": 80,
       "Tinggi": 14,
       "Rendah": 7
+    },
+    "by_satelit": {
+      "NOAA20": 36,
+      "AQUA": 36,
+      "SNPP": 26,
+      "TERRA": 3
     }
   },
   {
@@ -540,8 +681,13 @@
     },
     "by_level": {
       "Sedang": 172,
-      "Tinggi": 7,
-      "Rendah": 8
+      "Rendah": 8,
+      "Tinggi": 7
+    },
+    "by_satelit": {
+      "NOAA20": 99,
+      "SNPP": 74,
+      "TERRA": 14
     }
   },
   {
@@ -557,13 +703,18 @@
       "SAMBALIUNG": 2,
       "TELUK BAYUR": 2,
       "BATU PUTIH": 1,
-      "GUNUNG TABUR": 1,
-      "TALISAYAN": 1
+      "TALISAYAN": 1,
+      "GUNUNG TABUR": 1
     },
     "by_level": {
       "Sedang": 71,
-      "Tinggi": 8,
-      "Rendah": 13
+      "Rendah": 13,
+      "Tinggi": 8
+    },
+    "by_satelit": {
+      "SNPP": 40,
+      "NOAA20": 40,
+      "AQUA": 12
     }
   },
   {
@@ -578,13 +729,19 @@
       "TABALAR": 3,
       "BIDUK-BIDUK": 2,
       "KELAY": 2,
-      "TALISAYAN": 1,
-      "TELUK BAYUR": 1
+      "TELUK BAYUR": 1,
+      "TALISAYAN": 1
     },
     "by_level": {
-      "Tinggi": 6,
       "Sedang": 64,
+      "Tinggi": 6,
       "Rendah": 1
+    },
+    "by_satelit": {
+      "SNPP": 43,
+      "NOAA20": 19,
+      "TERRA": 6,
+      "AQUA": 3
     }
   },
   {
@@ -603,6 +760,10 @@
     },
     "by_level": {
       "Sedang": 48
+    },
+    "by_satelit": {
+      "NOAA20": 28,
+      "SNPP": 20
     }
   },
   {
@@ -612,12 +773,17 @@
       "TALISAYAN": 17,
       "BIATAN": 8,
       "TABALAR": 5,
-      "BATU PUTIH": 1,
-      "KELAY": 1
+      "KELAY": 1,
+      "BATU PUTIH": 1
     },
     "by_level": {
       "Sedang": 27,
       "Tinggi": 5
+    },
+    "by_satelit": {
+      "NOAA20": 11,
+      "AQUA": 11,
+      "SNPP": 10
     }
   },
   {
@@ -633,6 +799,10 @@
     "by_level": {
       "Sedang": 18,
       "Tinggi": 1
+    },
+    "by_satelit": {
+      "NOAA20": 17,
+      "TERRA": 2
     }
   },
   {
@@ -644,6 +814,9 @@
     "by_level": {
       "Sedang": 3,
       "Tinggi": 1
+    },
+    "by_satelit": {
+      "SNPP": 4
     }
   },
   {
@@ -658,6 +831,12 @@
     "by_level": {
       "Sedang": 39,
       "Tinggi": 5
+    },
+    "by_satelit": {
+      "SNPP": 26,
+      "NOAA20": 11,
+      "TERRA": 4,
+      "AQUA": 3
     }
   },
   {
@@ -670,6 +849,10 @@
     },
     "by_level": {
       "Sedang": 15
+    },
+    "by_satelit": {
+      "SNPP": 8,
+      "NOAA20": 7
     }
   },
   {
@@ -684,6 +867,10 @@
     },
     "by_level": {
       "Sedang": 23
+    },
+    "by_satelit": {
+      "NOAA20": 15,
+      "SNPP": 8
     }
   },
   {
@@ -695,6 +882,9 @@
     },
     "by_level": {
       "Sedang": 3
+    },
+    "by_satelit": {
+      "NOAA20": 3
     }
   },
   {
@@ -708,6 +898,10 @@
     "by_level": {
       "Sedang": 7,
       "Tinggi": 1
+    },
+    "by_satelit": {
+      "SNPP": 4,
+      "NOAA20": 4
     }
   },
   {
@@ -728,6 +922,12 @@
       "Sedang": 49,
       "Tinggi": 3,
       "Rendah": 1
+    },
+    "by_satelit": {
+      "SNPP": 31,
+      "NOAA20": 13,
+      "AQUA": 8,
+      "TERRA": 1
     }
   },
   {
@@ -741,6 +941,9 @@
     },
     "by_level": {
       "Sedang": 12
+    },
+    "by_satelit": {
+      "NOAA20": 12
     }
   },
   {
@@ -756,13 +959,18 @@
       "BIATAN": 3,
       "TELUK BAYUR": 3,
       "KELAY": 2,
-      "BATU PUTIH": 1,
-      "BIDUK-BIDUK": 1
+      "BIDUK-BIDUK": 1,
+      "BATU PUTIH": 1
     },
     "by_level": {
       "Sedang": 73,
       "Tinggi": 7,
       "Rendah": 3
+    },
+    "by_satelit": {
+      "SNPP": 43,
+      "NOAA20": 25,
+      "AQUA": 15
     }
   },
   {
@@ -783,6 +991,12 @@
     "by_level": {
       "Sedang": 74,
       "Rendah": 2
+    },
+    "by_satelit": {
+      "NOAA20": 37,
+      "SNPP": 37,
+      "AQUA": 1,
+      "TERRA": 1
     }
   },
   {
@@ -793,12 +1007,16 @@
       "TALISAYAN": 3,
       "KELAY": 2,
       "TABALAR": 2,
-      "BIDUK-BIDUK": 1,
       "SAMBALIUNG": 1,
+      "BIDUK-BIDUK": 1,
       "SEGAH": 1
     },
     "by_level": {
       "Sedang": 15
+    },
+    "by_satelit": {
+      "NOAA20": 14,
+      "SNPP": 1
     }
   },
   {
@@ -811,6 +1029,10 @@
     },
     "by_level": {
       "Sedang": 4
+    },
+    "by_satelit": {
+      "SNPP": 3,
+      "NOAA20": 1
     }
   },
   {
@@ -829,6 +1051,11 @@
     "by_level": {
       "Sedang": 32,
       "Tinggi": 6
+    },
+    "by_satelit": {
+      "SNPP": 21,
+      "NOAA20": 16,
+      "TERRA": 1
     }
   },
   {
@@ -839,16 +1066,21 @@
       "SAMBALIUNG": 9,
       "TABALAR": 8,
       "TALISAYAN": 8,
-      "GUNUNG TABUR": 4,
       "TELUK BAYUR": 4,
-      "BATU PUTIH": 3,
+      "GUNUNG TABUR": 4,
       "BIATAN": 3,
+      "BATU PUTIH": 3,
       "BIDUK-BIDUK": 2,
       "KELAY": 2
     },
     "by_level": {
       "Sedang": 62,
       "Tinggi": 1
+    },
+    "by_satelit": {
+      "SNPP": 34,
+      "NOAA20": 26,
+      "AQUA": 3
     }
   },
   {
@@ -868,6 +1100,12 @@
     "by_level": {
       "Sedang": 37,
       "Tinggi": 3
+    },
+    "by_satelit": {
+      "NOAA20": 26,
+      "AQUA": 10,
+      "TERRA": 3,
+      "SNPP": 1
     }
   },
   {
@@ -888,6 +1126,10 @@
     "by_level": {
       "Sedang": 69,
       "Rendah": 7
+    },
+    "by_satelit": {
+      "NOAA20": 63,
+      "SNPP": 13
     }
   },
   {
@@ -905,6 +1147,11 @@
       "Sedang": 24,
       "Tinggi": 2,
       "Rendah": 2
+    },
+    "by_satelit": {
+      "SNPP": 13,
+      "AQUA": 11,
+      "NOAA20": 4
     }
   },
   {
@@ -921,6 +1168,11 @@
     },
     "by_level": {
       "Sedang": 20
+    },
+    "by_satelit": {
+      "SNPP": 14,
+      "NOAA20": 5,
+      "AQUA": 1
     }
   },
   {
@@ -934,6 +1186,10 @@
     },
     "by_level": {
       "Sedang": 8
+    },
+    "by_satelit": {
+      "NOAA20": 7,
+      "SNPP": 1
     }
   },
   {
@@ -943,13 +1199,19 @@
       "TABALAR": 6,
       "TALISAYAN": 4,
       "SEGAH": 3,
-      "BATU PUTIH": 1,
       "BIATAN": 1,
-      "BIDUK-BIDUK": 1
+      "BIDUK-BIDUK": 1,
+      "BATU PUTIH": 1
     },
     "by_level": {
       "Sedang": 13,
       "Tinggi": 3
+    },
+    "by_satelit": {
+      "SNPP": 6,
+      "TERRA": 5,
+      "NOAA20": 4,
+      "AQUA": 1
     }
   },
   {
@@ -959,16 +1221,20 @@
       "TABALAR": 9,
       "GUNUNG TABUR": 4,
       "SAMBALIUNG": 4,
-      "BIATAN": 2,
       "SEGAH": 2,
       "TELUK BAYUR": 2,
+      "BIATAN": 2,
       "BATU PUTIH": 1,
-      "BIDUK-BIDUK": 1,
-      "KELAY": 1
+      "KELAY": 1,
+      "BIDUK-BIDUK": 1
     },
     "by_level": {
       "Sedang": 23,
       "Rendah": 3
+    },
+    "by_satelit": {
+      "NOAA20": 20,
+      "SNPP": 6
     }
   },
   {
@@ -980,12 +1246,18 @@
       "SEGAH": 2,
       "TALISAYAN": 2,
       "BIDUK-BIDUK": 1,
-      "GUNUNG TABUR": 1,
-      "SAMBALIUNG": 1
+      "SAMBALIUNG": 1,
+      "GUNUNG TABUR": 1
     },
     "by_level": {
       "Sedang": 15,
       "Tinggi": 2
+    },
+    "by_satelit": {
+      "AQUA": 8,
+      "SNPP": 4,
+      "NOAA20": 4,
+      "TERRA": 1
     }
   },
   {
@@ -993,8 +1265,8 @@
     "total": 22,
     "by_kecamatan": {
       "SAMBALIUNG": 6,
-      "BIATAN": 4,
       "BIDUK-BIDUK": 4,
+      "BIATAN": 4,
       "TABALAR": 3,
       "KELAY": 2,
       "SEGAH": 2,
@@ -1003,6 +1275,11 @@
     "by_level": {
       "Sedang": 21,
       "Tinggi": 1
+    },
+    "by_satelit": {
+      "NOAA20": 15,
+      "SNPP": 5,
+      "AQUA": 2
     }
   },
   {
@@ -1010,13 +1287,17 @@
     "total": 17,
     "by_kecamatan": {
       "TABALAR": 6,
+      "TALISAYAN": 3,
       "GUNUNG TABUR": 3,
       "SAMBALIUNG": 3,
-      "TALISAYAN": 3,
       "BIDUK-BIDUK": 2
     },
     "by_level": {
       "Sedang": 17
+    },
+    "by_satelit": {
+      "SNPP": 11,
+      "NOAA20": 6
     }
   },
   {
@@ -1030,13 +1311,19 @@
       "BIATAN": 7,
       "GUNUNG TABUR": 6,
       "BIDUK-BIDUK": 1,
-      "KELAY": 1,
       "PULAU DERAWAN": 1,
-      "SEGAH": 1
+      "SEGAH": 1,
+      "KELAY": 1
     },
     "by_level": {
       "Sedang": 67,
       "Tinggi": 6
+    },
+    "by_satelit": {
+      "SNPP": 36,
+      "NOAA20": 18,
+      "AQUA": 15,
+      "TERRA": 4
     }
   },
   {
@@ -1045,27 +1332,35 @@
     "by_kecamatan": {
       "TALISAYAN": 10,
       "BIDUK-BIDUK": 5,
-      "SEGAH": 3,
       "TABALAR": 3,
+      "SEGAH": 3,
       "SAMBALIUNG": 2,
       "BATU PUTIH": 1,
       "BIATAN": 1
     },
     "by_level": {
       "Sedang": 25
+    },
+    "by_satelit": {
+      "NOAA20": 13,
+      "SNPP": 12
     }
   },
   {
     "date": "2026-11-01",
     "total": 4,
     "by_kecamatan": {
-      "BIDUK-BIDUK": 1,
-      "GUNUNG TABUR": 1,
       "SAMBALIUNG": 1,
-      "TABALAR": 1
+      "TABALAR": 1,
+      "BIDUK-BIDUK": 1,
+      "GUNUNG TABUR": 1
     },
     "by_level": {
       "Sedang": 4
+    },
+    "by_satelit": {
+      "SNPP": 2,
+      "NOAA20": 2
     }
   },
   {
@@ -1079,6 +1374,11 @@
     "by_level": {
       "Sedang": 16,
       "Rendah": 1
+    },
+    "by_satelit": {
+      "NOAA21": 11,
+      "NOAA20": 4,
+      "AQUA": 2
     }
   },
   {
@@ -1094,6 +1394,10 @@
       "Sedang": 13,
       "Tinggi": 2,
       "Rendah": 1
+    },
+    "by_satelit": {
+      "NOAA21": 9,
+      "NOAA20": 7
     }
   },
   {
@@ -1104,8 +1408,8 @@
       "SEGAH": 9,
       "BIATAN": 8,
       "BATU PUTIH": 2,
-      "BIDUK-BIDUK": 2,
       "GUNUNG TABUR": 2,
+      "BIDUK-BIDUK": 2,
       "SAMBALIUNG": 2,
       "TALISAYAN": 2,
       "KELAY": 1,
@@ -1115,6 +1419,12 @@
       "Sedang": 49,
       "Tinggi": 6,
       "Rendah": 3
+    },
+    "by_satelit": {
+      "AQUA": 21,
+      "NOAA21": 18,
+      "NOAA20": 15,
+      "TERRA": 4
     }
   },
   {
@@ -1124,12 +1434,16 @@
       "SEGAH": 8,
       "TABALAR": 5,
       "SAMBALIUNG": 2,
-      "BATU PUTIH": 1,
       "BIATAN": 1,
+      "BATU PUTIH": 1,
       "PULAU DERAWAN": 1
     },
     "by_level": {
       "Sedang": 18
+    },
+    "by_satelit": {
+      "NOAA20": 10,
+      "NOAA21": 8
     }
   },
   {
@@ -1141,6 +1455,10 @@
     },
     "by_level": {
       "Sedang": 4
+    },
+    "by_satelit": {
+      "NOAA20": 3,
+      "NOAA21": 1
     }
   },
   {
@@ -1152,6 +1470,11 @@
     },
     "by_level": {
       "Sedang": 14
+    },
+    "by_satelit": {
+      "NOAA20": 7,
+      "NOAA21": 6,
+      "AQUA": 1
     }
   },
   {
@@ -1160,11 +1483,15 @@
     "by_kecamatan": {
       "TABALAR": 3,
       "TALISAYAN": 2,
-      "KELAY": 1,
-      "SAMBALIUNG": 1
+      "SAMBALIUNG": 1,
+      "KELAY": 1
     },
     "by_level": {
       "Sedang": 7
+    },
+    "by_satelit": {
+      "NOAA21": 6,
+      "NOAA20": 1
     }
   },
   {
@@ -1172,481 +1499,19 @@
     "total": 29,
     "by_kecamatan": {
       "TABALAR": 15,
-      "BIATAN": 4,
       "TALISAYAN": 4,
+      "BIATAN": 4,
       "SAMBALIUNG": 3,
       "TELUK BAYUR": 2,
       "KELAY": 1
     },
     "by_level": {
       "Sedang": 29
-    }
-  },
-  {
-    "date": "2026-11-10",
-    "total": 21,
-    "by_kecamatan": {
-      "SAMBALIUNG": 8,
-      "TABALAR": 8,
-      "TELUK BAYUR": 2,
-      "BIATAN": 1,
-      "SEGAH": 1,
-      "TALISAYAN": 1
     },
-    "by_level": {
-      "Sedang": 20,
-      "Rendah": 1
+    "by_satelit": {
+      "NOAA21": 17,
+      "NOAA20": 10,
+      "AQUA": 2
     }
-  },
-  {
-    "date": "2026-11-11",
-    "total": 2,
-    "by_kecamatan": {
-      "BIATAN": 1,
-      "SAMBALIUNG": 1
-    },
-    "by_level": {
-      "Sedang": 2
-    }
-  },
-  {
-    "date": "2026-11-12",
-    "total": 0,
-    "by_kecamatan": {},
-    "by_level": {}
-  },
-  {
-    "date": "2026-11-13",
-    "total": 0,
-    "by_kecamatan": {},
-    "by_level": {}
-  },
-  {
-    "date": "2026-11-14",
-    "total": 23,
-    "by_kecamatan": {
-      "SEGAH": 12,
-      "KELAY": 6,
-      "SAMBALIUNG": 4,
-      "TELUK BAYUR": 1
-    },
-    "by_level": {
-      "Tinggi": 4,
-      "Sedang": 19
-    }
-  },
-  {
-    "date": "2026-11-15",
-    "total": 14,
-    "by_kecamatan": {
-      "KELAY": 6,
-      "SEGAH": 4,
-      "SAMBALIUNG": 3,
-      "BATU PUTIH": 1
-    },
-    "by_level": {
-      "Tinggi": 1,
-      "Sedang": 13
-    }
-  },
-  {
-    "date": "2026-11-16",
-    "total": 16,
-    "by_kecamatan": {
-      "SAMBALIUNG": 4,
-      "SEGAH": 4,
-      "TABALAR": 3,
-      "BIATAN": 2,
-      "KELAY": 2,
-      "BATU PUTIH": 1
-    },
-    "by_level": {
-      "Sedang": 16
-    }
-  },
-  {
-    "date": "2026-11-17",
-    "total": 42,
-    "by_kecamatan": {
-      "SEGAH": 11,
-      "BATU PUTIH": 10,
-      "TABALAR": 6,
-      "BIATAN": 4,
-      "SAMBALIUNG": 4,
-      "TALISAYAN": 4,
-      "TELUK BAYUR": 3
-    },
-    "by_level": {
-      "Sedang": 41,
-      "Tinggi": 1
-    }
-  },
-  {
-    "date": "2026-11-18",
-    "total": 10,
-    "by_kecamatan": {
-      "SEGAH": 5,
-      "SAMBALIUNG": 2,
-      "BATU PUTIH": 1,
-      "TABALAR": 1,
-      "TALISAYAN": 1
-    },
-    "by_level": {
-      "Sedang": 9,
-      "Tinggi": 1
-    }
-  },
-  {
-    "date": "2026-11-19",
-    "total": 3,
-    "by_kecamatan": {
-      "KELAY": 2,
-      "SAMBALIUNG": 1
-    },
-    "by_level": {
-      "Sedang": 3
-    }
-  },
-  {
-    "date": "2026-11-20",
-    "total": 1,
-    "by_kecamatan": {
-      "KELAY": 1
-    },
-    "by_level": {
-      "Sedang": 1
-    }
-  },
-  {
-    "date": "2026-11-21",
-    "total": 6,
-    "by_kecamatan": {
-      "SEGAH": 4,
-      "KELAY": 1,
-      "SAMBALIUNG": 1
-    },
-    "by_level": {
-      "Sedang": 6
-    }
-  },
-  {
-    "date": "2026-11-22",
-    "total": 11,
-    "by_kecamatan": {
-      "KELAY": 5,
-      "TELUK BAYUR": 3,
-      "SAMBALIUNG": 2,
-      "SEGAH": 1
-    },
-    "by_level": {
-      "Sedang": 11
-    }
-  },
-  {
-    "date": "2026-11-23",
-    "total": 4,
-    "by_kecamatan": {
-      "TABALAR": 2,
-      "BIDUK-BIDUK": 1,
-      "KELAY": 1
-    },
-    "by_level": {
-      "Sedang": 4
-    }
-  },
-  {
-    "date": "2026-11-24",
-    "total": 35,
-    "by_kecamatan": {
-      "TABALAR": 12,
-      "GUNUNG TABUR": 5,
-      "SEGAH": 5,
-      "BIDUK-BIDUK": 4,
-      "SAMBALIUNG": 4,
-      "KELAY": 2,
-      "BATU PUTIH": 1,
-      "TALISAYAN": 1,
-      "TELUK BAYUR": 1
-    },
-    "by_level": {
-      "Sedang": 35
-    }
-  },
-  {
-    "date": "2026-11-25",
-    "total": 22,
-    "by_kecamatan": {
-      "SEGAH": 8,
-      "TELUK BAYUR": 6,
-      "GUNUNG TABUR": 3,
-      "BATU PUTIH": 2,
-      "SAMBALIUNG": 1,
-      "TABALAR": 1,
-      "TALISAYAN": 1
-    },
-    "by_level": {
-      "Sedang": 22
-    }
-  },
-  {
-    "date": "2026-11-26",
-    "total": 4,
-    "by_kecamatan": {
-      "BIDUK-BIDUK": 2,
-      "TABALAR": 2
-    },
-    "by_level": {
-      "Sedang": 4
-    }
-  },
-  {
-    "date": "2026-11-27",
-    "total": 2,
-    "by_kecamatan": {
-      "BATU PUTIH": 2
-    },
-    "by_level": {
-      "Sedang": 2
-    }
-  },
-  {
-    "date": "2026-11-28",
-    "total": 2,
-    "by_kecamatan": {
-      "BATU PUTIH": 1,
-      "SEGAH": 1
-    },
-    "by_level": {
-      "Sedang": 2
-    }
-  },
-  {
-    "date": "2026-11-29",
-    "total": 16,
-    "by_kecamatan": {
-      "SEGAH": 5,
-      "BIATAN": 3,
-      "TABALAR": 3,
-      "SAMBALIUNG": 2,
-      "TALISAYAN": 2,
-      "GUNUNG TABUR": 1
-    },
-    "by_level": {
-      "Sedang": 16
-    }
-  },
-  {
-    "date": "2026-11-30",
-    "total": 26,
-    "by_kecamatan": {
-      "BIATAN": 9,
-      "SEGAH": 4,
-      "TABALAR": 4,
-      "TALISAYAN": 4,
-      "BATU PUTIH": 2,
-      "KELAY": 2,
-      "TELUK BAYUR": 1
-    },
-    "by_level": {
-      "Sedang": 24,
-      "Rendah": 1,
-      "Tinggi": 1
-    }
-  },
-  {
-    "date": "2026-12-01",
-    "total": 9,
-    "by_kecamatan": {
-      "KELAY": 6,
-      "GUNUNG TABUR": 1,
-      "SAMBALIUNG": 1,
-      "SEGAH": 1
-    },
-    "by_level": {
-      "Sedang": 9
-    }
-  },
-  {
-    "date": "2026-12-02",
-    "total": 22,
-    "by_kecamatan": {
-      "TALISAYAN": 9,
-      "BIATAN": 4,
-      "KELAY": 3,
-      "SEGAH": 2,
-      "BIDUK-BIDUK": 1,
-      "GUNUNG TABUR": 1,
-      "TABALAR": 1,
-      "TELUK BAYUR": 1
-    },
-    "by_level": {
-      "Sedang": 22
-    }
-  },
-  {
-    "date": "2026-12-03",
-    "total": 9,
-    "by_kecamatan": {
-      "BIDUK-BIDUK": 2,
-      "SAMBALIUNG": 2,
-      "TABALAR": 2,
-      "TELUK BAYUR": 2,
-      "SEGAH": 1
-    },
-    "by_level": {
-      "Sedang": 9
-    }
-  },
-  {
-    "date": "2026-12-04",
-    "total": 10,
-    "by_kecamatan": {
-      "SAMBALIUNG": 4,
-      "SEGAH": 3,
-      "TALISAYAN": 3
-    },
-    "by_level": {
-      "Sedang": 9,
-      "Tinggi": 1
-    }
-  },
-  {
-    "date": "2026-12-05",
-    "total": 9,
-    "by_kecamatan": {
-      "TABALAR": 4,
-      "BATU PUTIH": 2,
-      "BIATAN": 2,
-      "TALISAYAN": 1
-    },
-    "by_level": {
-      "Sedang": 9
-    }
-  },
-  {
-    "date": "2026-12-06",
-    "total": 3,
-    "by_kecamatan": {
-      "SAMBALIUNG": 2,
-      "BIATAN": 1
-    },
-    "by_level": {
-      "Sedang": 3
-    }
-  },
-  {
-    "date": "2026-12-07",
-    "total": 7,
-    "by_kecamatan": {
-      "SEGAH": 5,
-      "SAMBALIUNG": 2
-    },
-    "by_level": {
-      "Sedang": 7
-    }
-  },
-  {
-    "date": "2026-12-08",
-    "total": 6,
-    "by_kecamatan": {
-      "SAMBALIUNG": 4,
-      "BATU PUTIH": 1,
-      "GUNUNG TABUR": 1
-    },
-    "by_level": {
-      "Sedang": 6
-    }
-  },
-  {
-    "date": "2026-12-09",
-    "total": 3,
-    "by_kecamatan": {
-      "KELAY": 1,
-      "PULAU DERAWAN": 1,
-      "SAMBALIUNG": 1
-    },
-    "by_level": {
-      "Sedang": 3
-    }
-  },
-  {
-    "date": "2026-12-10",
-    "total": 7,
-    "by_kecamatan": {
-      "SAMBALIUNG": 4,
-      "TABALAR": 2,
-      "BIDUK-BIDUK": 1
-    },
-    "by_level": {
-      "Sedang": 7
-    }
-  },
-  {
-    "date": "2026-12-11",
-    "total": 10,
-    "by_kecamatan": {
-      "SAMBALIUNG": 3,
-      "TABALAR": 2,
-      "BATU PUTIH": 1,
-      "BIATAN": 1,
-      "BIDUK-BIDUK": 1,
-      "PULAU DERAWAN": 1,
-      "SEGAH": 1
-    },
-    "by_level": {
-      "Sedang": 10
-    }
-  },
-  {
-    "date": "2026-12-12",
-    "total": 11,
-    "by_kecamatan": {
-      "TELUK BAYUR": 5,
-      "SEGAH": 3,
-      "SAMBALIUNG": 2,
-      "GUNUNG TABUR": 1
-    },
-    "by_level": {
-      "Sedang": 11
-    }
-  },
-  {
-    "date": "2026-12-13",
-    "total": 1,
-    "by_kecamatan": {
-      "SAMBALIUNG": 1
-    },
-    "by_level": {
-      "Sedang": 1
-    }
-  },
-  {
-    "date": "2026-12-14",
-    "total": 9,
-    "by_kecamatan": {
-      "SEGAH": 4,
-      "TELUK BAYUR": 3,
-      "SAMBALIUNG": 2
-    },
-    "by_level": {
-      "Sedang": 9
-    }
-  },
-  {
-    "date": "2026-12-15",
-    "total": 4,
-    "by_kecamatan": {
-      "SAMBALIUNG": 2,
-      "SEGAH": 2
-    },
-    "by_level": {
-      "Sedang": 4
-    }
-  },
-  {
-    "date": "2026-12-16",
-    "total": 0,
-    "by_kecamatan": {},
-    "by_level": {}
   }
 ]
