@@ -13,6 +13,8 @@ MART_DIR = os.path.join(DATA, "mart")
 RAW_FIRMS = os.path.join(DATA, "raw", "firms")        # arsip FIRMS NOAA-20 per tahun (CSV)
 RAW_WEATHER = os.path.join(DATA, "raw", "weather.csv")
 BOUNDARY = os.path.join(DATA, "boundary", "kecamatan_berau.geojson")
+DESA_BOUNDARY = os.path.join(DATA, "boundary", "desa_berau.geojson")
+KAB_BOUNDARY = os.path.join(DATA, "boundary", "kabupaten_berau.geojson")
 MODEL_DIR = os.path.join(ROOT, "models")
 MODEL_OUT = os.path.join(DATA, "model")               # metrik/evaluasi untuk dashboard
 
