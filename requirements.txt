@@ -1,0 +1,6 @@
+pandas
+numpy
+shapely
+lightgbm
+scikit-learn
+joblib
