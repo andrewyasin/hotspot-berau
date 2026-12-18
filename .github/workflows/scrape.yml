@@ -64,3 +64,22 @@ jobs:
     environment: github-pages
     steps:
       - uses: actions/deploy-pages@v4
+  refresh-branch-pages:
+    needs: scrape
+    if: github.ref == 'refs/heads/main' && vars.PUBLISH_PAGES != 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+    steps:
+      - name: Perbarui Pages jika diterbitkan dari main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          route="repos/$GITHUB_REPOSITORY/pages"
+          mode=$(gh api "$route" --jq '[.build_type,.source.branch] | join(":")')
+          if [ "$mode" = "legacy:main" ]; then
+            gh api --method POST "$route/builds"
+          else
+            echo "::warning::Periksa sumber Pages ($mode) dan pengaturan publikasi"
+          fi

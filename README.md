@@ -46,3 +46,19 @@ Uji antarmuka memakai Node 22 atau lebih baru, Chrome dan Playwright lokal (`npm
 Simpan FIRMS_MAP_KEY hanya di secret. Lihat `python scripts/firms.py avail` untuk ketersediaan. Ambil rentang yang diverifikasi dengan `python scripts/firms.py backfill SP YYYY-MM-DD YYYY-MM-DD` atau produk NRT sesuai cakupan. `python scripts/weather.py` mengambil cuaca harian. Periksa cakupan WITA lintas tanggal UTC. Catat di `data/raw/firms/coverage.csv` dengan header `tanggal,complete` dan tanggal ISO unik. Nilai 1 hanya bila hari penuh telah diverifikasi, 0 untuk lainnya. File tidak dibuat otomatis dari jumlah titik. Simpan bukti kelengkapan secara terpisah.
 
 Gunakan `python scripts/model.py` untuk evaluasi dan `python scripts/predict.py` hanya dengan model tepercaya hasil pelatihan internal. Jangan memuat joblib dari pihak luar. Model memerlukan sedikitnya 365 tanggal pelatihan serta 90 tanggal uji dan variasi target. Syarat ini adalah batas minimum teknis, bukan jaminan akurasi. Perlu validasi berulang lintas musim dan interval terkalibrasi sebelum rilis. Lihat [audit](AUDIT.md).
+
+## Website dan Looker Studio
+
+Buka [dashboard daring](https://andrewyasin.github.io/hotspot-berau/). Untuk Pages yang bersumber dari branch main, workflow meminta build sesudah push otomatis. Jalur custom Pages tetap opsional.
+
+Untuk laporan Google Data Studio / Looker Studio, gunakan satu formula per tab kosong Google Sheets di A1. Hubungkan tiap tab dengan konektor Google Sheets dan gunakan baris pertama sebagai header.
+
+- Rekap harian lengkap per kecamatan, termasuk tanggal berarsip tanpa deteksi. Gunakan SUM(n_all) dan tanggal bertipe Date.
+
+`=IMPORTDATA("https://raw.githubusercontent.com/andrewyasin/hotspot-berau/main/data/mart/harian_kecamatan.csv")`
+
+- Detail untuk peta dan filter sensor. Gunakan jumlah baris deteksi. Periksa tipe kolom lat dan lon sebagai angka desimal dengan titik.
+
+`=IMPORTDATA("https://raw.githubusercontent.com/andrewyasin/hotspot-berau/main/data/clean/hotspot_bmkg.csv")`
+
+Hindari menjumlahkan rekap setelah digabung satu-ke-banyak dengan detail. Refresh Sheets dan cache laporan dapat tertinggal dari situs. Akses situs tidak memerlukan Google Sheets.
