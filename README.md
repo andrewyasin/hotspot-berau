@@ -1,95 +1,48 @@
-# Monitor Titik Panas Kabupaten Berau
+# Hotspot Berau · V5
 
-Dashboard publik titik panas (hotspot) Kabupaten Berau: pemantauan hampir realtime dari data satelit BMKG Kaltim, ditambah lapisan prediksi risiko 7 hari per kecamatan. Statis (GitHub Pages), diperbarui otomatis oleh GitHub Actions, gratis.
+Dashboard pemantauan titik panas Kabupaten Berau untuk Diskominfo sebagai Walidata Daerah. Deteksi satelit merupakan indikasi panas. Verifikasi kejadian kebakaran tetap memerlukan pemeriksaan lapangan.
 
-Live: https://andrewyasin.github.io/hotspot-berau/
+## Membuka dashboard
 
-## Dua lapisan
+Ekstrak seluruh ZIP dan buka `index.html` di Chrome atau Edge modern. Untuk pengujian HTTP, jalankan `python -m http.server 8000 --bind 127.0.0.1` di akar proyek dan buka [localhost](http://127.0.0.1:8000). Berkas HTML mandiri dapat dibuat dengan `python scripts/portable.py Hotspot-Berau.html`. Salinan mandiri menyimpan data saat dibuat dan perlu dibuat ulang setelah pembaruan.
 
-| Lapisan | Sumber | Isi | Status |
-|---|---|---|---|
-| Pemantauan | BMKG Kaltim (`/api/koordinat-hotspot`) | peta, tren harian, per kecamatan, kualitas data | aktif, 3x sehari |
-| Prediksi | NASA FIRMS VIIRS NOAA-20 + Open-Meteo | perkiraan jumlah titik 7 hari ke depan per kecamatan, evaluasi model | aktif setelah langkah di bawah |
-
-Dua sumber dipakai karena arsip repo ini baru dimulai 4 Sep 2026 (belum mencakup musim kemarau tahun-tahun lalu), sedangkan model butuh riwayat bertahun-tahun, yang disediakan arsip FIRMS. Model sengaja hanya memakai **NOAA-20**: di feed BMKG, SNPP berhenti muncul sejak 2 Nov 2026 dan NOAA-21 baru muncul, sehingga menghitung gabungan satelit membuat deret harian tidak sebanding.
+Pilih tanggal atau pintasan 7 hari, 30 hari, atau semua tanggal. Pintasan berakhir pada tanggal arsip terakhir. Pilih batang untuk mempersempit rentang. Filter mengikuti perpindahan halaman selama sesi. Prediksi dan kualitas menilai seluruh arsip. Gunakan filter kecamatan untuk memilih label sumber secara persis. Pencarian tabel mencakup semua kolom. Ekspor memuat semua hasil pencarian, termasuk halaman berikutnya.
 
 ## Struktur
 
-```
-scripts/
-  common.py          path + normalisasi nama kecamatan/satelit/tingkat
-  scrape.py          BMKG -> data/latest.json, data/history/<tgl>.json (digabung, tidak ditimpa)
-  build.py           arsip -> data/clean, data/mart, data/history.json, data/quality.json
-  checks.py          pemeriksaan kualitas; gagal = tidak dipublikasikan
-  geo.py             pemberian nama kecamatan pada koordinat (shapely)
-  prepare_boundary.py  sekali jalan: batas desa/kecamatan/kabupaten dari berkas desa format GADM
-  firms.py           arsip FIRMS NOAA-20 (live + backfill)
-  weather.py         cuaca harian Open-Meteo per kecamatan
-  features.py        deret harian + fitur
-  model.py           latih + evaluasi -> models/, data/model/metrics.json
-  predict.py         prediksi -> data/prediksi.json, data/log/prediksi_log.csv
-data/
-  history/           arsip mentah BMKG per hari
-  boundary/          batas kabupaten, kecamatan, kampung/kelurahan (GeoJSON)
-  clean/ mart/       data bersih dan mart (dibangun ulang dari arsip)
-  quality.json       laporan kualitas yang tampil di dashboard
-index.html           dashboard (Leaflet + Chart.js)
-.github/workflows/   scrape.yml (3x/hari), analitik.yml (harian, prediksi)
-```
+- `index.html`, `style.css`, `app.js` dan `map.js` menyediakan tujuh tampilan melalui rute hash GitHub Pages. Peta menggunakan kanvas lokal, tanpa CDN atau permintaan tile.
+- `data/history/YYYY-MM-DD.json` menyimpan gabungan pengambilan pada tanggal sumber. `data/latest.json` menyimpan respons terakhir yang disaring. Jumlah keduanya dapat berbeda.
+- `scripts/common.py` menyeragamkan dimensi. `geo.py` memakai Shapely dan `polygon.py` menyediakan alternatif untuk pelabelan kampung tanpa Shapely.
+- `scripts/build.py` menghasilkan data bersih, mart, histori dan kualitas. `checks.py` dan `publish.py` memeriksa konsistensi sebelum menghasilkan `data/snapshot.js`. Tampilan web memakai satu snapshot agar tidak mencampur versi tabel.
+- `scripts/firms.py`, `weather.py`, `features.py`, `model.py` dan `predict.py` adalah alur riset terpisah. Tidak ada keluaran model yang otomatis menjadi prakiraan publik.
 
-## Menjalankan lapisan pemantauan
+## Operasi rutin
 
-```bash
-pip install pandas shapely
-python scripts/scrape.py          # ambil data BMKG; uji offline: python scripts/scrape.py scripts/sample_response.json
-python scripts/build.py && python scripts/checks.py
+Gunakan Python 3.12 dan lingkungan virtual terpisah. Untuk pemantauan cukup pasang `python -m pip install "pandas>=2.2,<4" "shapely>=2,<3"`. Untuk riset gunakan `python -m pip install -r requirements.txt`. Selalu kerjakan di branch terpisah. Jangan menyalin folder data lama di atas arsip terbaru.
+
+```sh
+# Hanya untuk pengambilan baru dari API
+python scripts/scrape.py
+
+# Rebuild dari arsip yang ada dimulai di sini
+python scripts/build.py
+python scripts/checks.py
+python scripts/publish.py
+python -m unittest discover -s tests
 ```
 
-## Mengaktifkan lapisan prediksi
+Uji antarmuka memakai Node 22 atau lebih baru, Chrome dan Playwright lokal (`npm install --no-save --package-lock=false playwright`). Jalankan `node tests/browser.cjs` dan `node tests/http.cjs`. Angka regresi pada kedua tes browser mengikuti snapshot 18 Desember 2026. Hitung ulang nilai acuan dari CSV saat mengganti periode. Uji HTTP memakai server loopback dan menyimulasikan kehilangan snapshot.
 
-Dikerjakan sekali di komputer lokal, lalu di-push.
+## Pemeliharaan dan rilis
 
-1. `pip install -r requirements.txt`
-2. **Batas kecamatan** sudah tersedia di `data/boundary/` (lihat "Batas wilayah"), tidak perlu diunduh lagi.
-3. **Kunci FIRMS** gratis: https://firms.modaps.eosdis.nasa.gov/api/map_key → `export FIRMS_MAP_KEY=...`
-4. **Riwayat.** Cek rentang tersedia: `python scripts/firms.py avail`, lalu
-   ```bash
-   python scripts/firms.py backfill SP  2019-01-01 <akhir_SP>
-   python scripts/firms.py backfill NRT <akhir_SP+1> <hari_ini>
-   python scripts/weather.py
-   ```
-5. `python scripts/model.py` → baca tabel metrik dengan jujur (lihat di bawah), lalu `python scripts/predict.py`.
-6. Commit `data/`, `models/`; tambahkan secret `FIRMS_MAP_KEY` di GitHub (Settings → Secrets → Actions). Workflow `analitik.yml` lalu berjalan harian pukul 05.30 WITA. Latih ulang manual tiap 1–3 bulan lewat tombol *Run workflow* (centang `latih`).
+1. Tinjau hasil pemeriksaan, sumber, hak publikasi BMKG dan izin redistribusi batas. Konfirmasi dengan pengampu geospasial sebelum menyebut batas resmi. Pastikan tanggal pada main belum maju. Jika maju, gabungkan main ke branch pengembangan dan rebuild dari arsip gabungan sebelum merge.
+2. Setelah persetujuan produksi, gunakan GitHub Pages dengan sumber GitHub Actions dan variabel repositori `PUBLISH_PAGES=true` hanya jika izin publikasi sudah jelas. Workflow scrape menyediakan job Pages khusus main. Tanpa variabel tersebut job publikasi dilewati. Pengaturan akun dan rahasia tidak diubah oleh kode ini.
+3. Jalankan workflow scrape manual di main setelah persetujuan atau tunggu jadwal. Jadwal UTC 05.30, 11.30, 17.30 dan 23.30. Waktu mulai aktual bergantung antrean GitHub. Periksa log validasi, commit data dan deployment. Bandingkan tanggal, total dan unduhan pada situs dengan CSV.
+4. Jika data terlambat, periksa tanggal sumber, waktu pengambilan, status job, izin branch dan publikasi. Jika push ditolak, jalankan ulang dari head terbaru. Jangan melakukan force push. Tinjau hari kosong dengan produsen data dan simpan bukti koreksi.
+5. Jika rilis rusak, matikan publikasi otomatis, pulihkan kode terakhir yang lulus melalui PR revert, pertahankan semua arsip dan bangun ulang. Periksa rekap lintas sensor setiap bulan dan bandingkan label administrasi saat batas diperbarui.
 
-### Membaca hasil model
+## Penelitian prediksi
 
-Model hanya layak diklaim berguna jika MAE dan Poisson deviance lebih baik dari **ketiga** pembanding dan PR-AUC lebih tinggi dari persistensi/klimatologi. Hotspot sangat musiman, jadi model yang hanya "membaca kalender" bisa tampak bagus; itulah gunanya pembanding klimatologi. Jika selisihnya kecil, laporkan apa adanya. Dashboard menuliskan kesimpulan ini secara otomatis dari angka metrik.
+Simpan FIRMS_MAP_KEY hanya di secret. Lihat `python scripts/firms.py avail` untuk ketersediaan. Ambil rentang yang diverifikasi dengan `python scripts/firms.py backfill SP YYYY-MM-DD YYYY-MM-DD` atau produk NRT sesuai cakupan. `python scripts/weather.py` mengambil cuaca harian. Periksa cakupan WITA lintas tanggal UTC. Catat di `data/raw/firms/coverage.csv` dengan header `tanggal,complete` dan tanggal ISO unik. Nilai 1 hanya bila hari penuh telah diverifikasi, 0 untuk lainnya. File tidak dibuat otomatis dari jumlah titik. Simpan bukti kelengkapan secara terpisah.
 
-## Batas wilayah
-
-Peta menampilkan tiga tingkat batas: kabupaten, kecamatan (13), dan kampung/kelurahan (109 poligon), dengan isi warna kampung/kelurahan menurut jumlah titik hari ini. API BMKG hanya memberi nama kabupaten dan kecamatan, jadi nama kampung/kelurahan pada titik dihitung di sini dengan mencocokkan koordinat ke poligon (`scripts/geo.py`).
-
-- Sumber: GADM (via [indonesia-geojson-archive](https://github.com/fahadh4ilyas/indonesia-geojson-archive), MIT untuk pembungkusnya; data tetap berlisensi GADM, non-komersial, wajib atribusi). Poligon kecamatan dan kabupaten digabung dari poligon desa agar ketiganya bersarang rapi.
-- Kualitas: batas ini generalisasi (sekitar 25 titik per desa), bukan batas administrasi resmi. Pada data 67 hari, label kecamatan BMKG sama dengan peta hanya 93,1% (selisih di tepi wilayah), dan 26 titik jatuh di luar batas (garis pantai). Nama kampung/kelurahan pada titik dekat batas adalah perkiraan. Data ini tidak membedakan desa/kampung dan kelurahan, dan jumlah poligon (109) perlu dicocokkan dengan daftar resmi terbaru Pemkab Berau.
-- Mengganti dengan batas resmi (BIG/Bappeda/Pemprov Kaltim): siapkan GeoJSON dengan properti yang sama (`desa`, `kecamatan` huruf besar, `lat`, `lon` untuk label), timpa tiga berkas di `data/boundary/` atau jalankan ulang `prepare_boundary.py` pada sumber format GADM, lalu `python scripts/build.py`.
-- Hasil per kampung/kelurahan: `data/mart/ringkas_desa.csv` dan kolom `desa` pada `data/clean/hotspot_bmkg.csv`.
-
-## Catatan data (temuan audit)
-
-- Nama kecamatan tidak seragam di sumber (`Pulau Derawan` vs `PULAU DERAWAN`) sehingga hitungan terpecah; kini diseragamkan di `build.py`.
-- Nama satelit bercampur (`SNPP` vs `NASA-SNPP`); awalan `NASA-` hanya penanda sumber.
-- 17–18 Sep 2026 feed bertukar ke format NASA (skala confidence 0–100); tingkat kepercayaan memakai kolom `level`.
-- SNPP hilang sejak 2 Nov 2026 dan NOAA-21 muncul: jumlah harian sebelum/sesudahnya tidak sebanding.
-- 16 Sep 2026 tercatat 0 titik di tengah musim kering; perlu diverifikasi sebagai kemungkinan celah sumber.
-- Arsip harian dahulu ditimpa tiap scrape; kini digabung agar titik yang sudah terekam tidak hilang.
-- Zona waktu kolom `waktu` tampak WITA (jam lintasan VIIRS dan Aqua cocok); belum dikonfirmasi oleh dokumentasi BMKG.
-
-## Batasan
-
-Titik panas satelit adalah indikasi anomali suhu permukaan, bukan konfirmasi kebakaran. Prediksi adalah perkiraan statistik jumlah **deteksi satelit**, bukan prediksi kebakaran; awan, asap tebal, dan hanya dua lintasan NOAA-20 per hari membuat deteksi tidak lengkap. Cuaca diambil pada satu titik per kecamatan. Verifikasi lapangan tetap kewenangan BPBD/Manggala Agni.
-
-## Deploy
-
-1. Push ke GitHub, aktifkan Pages (branch `main`, root).
-2. Settings → Actions → General → Workflow permissions → *Read and write*.
-3. Jalankan `scrape.yml` sekali secara manual.
+Gunakan `python scripts/model.py` untuk evaluasi dan `python scripts/predict.py` hanya dengan model tepercaya hasil pelatihan internal. Jangan memuat joblib dari pihak luar. Model memerlukan sedikitnya 365 tanggal pelatihan serta 90 tanggal uji dan variasi target. Syarat ini adalah batas minimum teknis, bukan jaminan akurasi. Perlu validasi berulang lintas musim dan interval terkalibrasi sebelum rilis. Lihat [audit](AUDIT.md).
