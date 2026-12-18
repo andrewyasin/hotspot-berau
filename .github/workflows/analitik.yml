@@ -21,8 +21,7 @@ concurrency:
 jobs:
   prediksi:
     runs-on: ubuntu-latest
-    env:
-      FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
 
@@ -32,6 +31,8 @@ jobs:
           cache: pip
 
       - name: Periksa prasyarat
+        env:
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         id: cek
         run: |
           if [ -z "$FIRMS_MAP_KEY" ] || [ ! -f data/boundary/kecamatan_berau.geojson ] || [ ! -d data/raw/firms/NOAA20 ]; then
@@ -46,24 +47,37 @@ jobs:
 
       - if: steps.cek.outputs.siap == 'true'
         name: Ambil data terbaru
+        env:
+          FIRMS_MAP_KEY: ${{ secrets.FIRMS_MAP_KEY }}
         run: |
           python scripts/firms.py live
           python scripts/weather.py
 
-      - if: steps.cek.outputs.siap == 'true' && inputs.latih
+      - id: coverage
+        if: steps.cek.outputs.siap == 'true'
+        run: |
+          if [ -f data/raw/firms/coverage.csv ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Cakupan FIRMS belum terdokumentasi"
+          fi
+      - if: steps.coverage.outputs.ready == 'true' && inputs.latih
         name: Latih ulang model
         run: python scripts/model.py
 
-      - if: steps.cek.outputs.siap == 'true'
-        name: Prediksi
-        run: python scripts/predict.py
+      - if: steps.coverage.outputs.ready == 'true'
+        name: Evaluasi internal jika model tersedia
+        run: |
+          if [ -f models/model.joblib ] && [ -f models/meta.json ]; then
+            python scripts/predict.py
+          fi
 
       - if: steps.cek.outputs.siap == 'true'
         name: Commit
         run: |
           git config user.name "hotspot-berau-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/ models/
+          git add data/
+          if [ -d models ]; then git add models/; fi
           git diff --quiet --cached || git commit -m "chore: prediksi $(date -u +'%Y-%m-%d %H:%M UTC')"
-          git pull --rebase
           git push
