@@ -37,7 +37,7 @@ def _get(url, tries=4):
         except Exception as e:  # jaringan/HTTP
             last = repr(e)
             time.sleep(5 * (i + 1))
-    raise RuntimeError(f"Gagal mengambil {url.split('/')[-4:]}: {last}")
+    raise RuntimeError("FIRMS gagal setelah retry") from None
 
 
 def fetch(kind, days, start=None):
@@ -47,7 +47,7 @@ def fetch(kind, days, start=None):
     url = f"{BASE}/area/csv/{key}/{SOURCES[kind]}/{area}/{days}" + (f"/{start}" if start else "")
     text = _get(url)
     if not text.startswith("latitude"):
-        raise RuntimeError(f"Respons FIRMS tidak dikenali: {text[:200]!r}")
+        raise RuntimeError("Respons FIRMS tidak dikenali")
     return pd.read_csv(io.StringIO(text), dtype={"acq_time": str})
 
 
@@ -56,6 +56,9 @@ def save(df):
     if df.empty:
         return 0
     df = df[KEEP].copy()
+    pd.to_datetime(df["acq_date"],format="%Y-%m-%d",errors="raise")
+    if not (df.acq_date.str.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}",na=False).all() and df.latitude.between(-90,90).all() and df.longitude.between(-180,180).all()):
+        raise ValueError("Data FIRMS tidak valid")
     df["acq_time"] = df["acq_time"].astype(str).str.zfill(4)
     os.makedirs(OUT_DIR, exist_ok=True)
     added = 0
@@ -79,7 +82,7 @@ def backfill(kind, start, end):
     d, end = date.fromisoformat(start), date.fromisoformat(end)
     total = 0
     while d <= end:
-        total += save(fetch(kind, 5, d.isoformat()))
+        total += save(fetch(kind, min(5,(end-d).days+1), d.isoformat()))
         if d.day <= 5:
             print(f"  {kind} {d} ... baris baru kumulatif: {total}", flush=True)
         d += timedelta(days=5)

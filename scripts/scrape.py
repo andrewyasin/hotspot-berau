@@ -24,7 +24,8 @@ try:                       # nama kampung/kelurahan dari batas peta; opsional
     from geo import load_desa
     DESA = load_desa()
 except ImportError:
-    DESA = None
+    from polygon import Villages
+    DESA = Villages()
 
 API_URL = "https://kaltim.bmkg.go.id/api/koordinat-hotspot"
 KABUPATEN_TARGET = "BERAU"
@@ -38,8 +39,33 @@ def fetch_data(source_path=None):
             return json.load(f)
     req = urllib.request.Request(
         API_URL, headers={"User-Agent": "Mozilla/5.0 (compatible; hotspot-berau-bot/1.0)"})
-    with urllib.request.urlopen(req, timeout=30) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+    import time
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except (OSError, ValueError) as e:
+            print("BMKG", attempt+1, type(e).__name__)
+            if attempt==3:
+                raise
+            time.sleep(3 * 2**attempt)
+
+def validate(raw,now):
+    import re
+    points = raw.get("points")
+    if raw.get("ok") is False or not isinstance(points,list) or raw.get("total",len(points))!=len(points):
+        raise ValueError("Respons BMKG tidak lengkap")
+    day = datetime.fromisoformat(str(raw["sourceDate"])).date()
+    if day>now.date() or any(not str(p.get("kabupaten") or "").strip() for p in points):
+        raise ValueError("Tanggal atau kabupaten tidak valid")
+    if (now.date()-day).days>1:
+        print("::warning::Tanggal sumber BMKG tertinggal")
+    for p in filter_berau(raw):
+        if (p.get("tanggal") != day.isoformat() or not -1<=p["lat"]<=4 or not 115<=p["lon"]<=120
+            or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d",p.get("waktu",""))
+            or not p.get("satelit") or not p.get("kecamatan") or norm_level(p)=="Tidak diketahui"):
+            raise ValueError("Deteksi Berau tidak valid")
+    return day.isoformat()
 
 
 def filter_berau(raw):
@@ -87,12 +113,12 @@ def main():
     berau_points = filter_berau(raw)
 
     now_wita = datetime.now(WITA)
-    tanggal = raw.get("sourceDate")
-    if tanggal and len(tanggal) == 8:
-        tanggal = f"{tanggal[0:4]}-{tanggal[4:6]}-{tanggal[6:8]}"
-    else:
-        tanggal = now_wita.strftime("%Y-%m-%d")
-
+    tanggal = validate(raw, now_wita)
+    if os.path.exists(LATEST_PATH):
+        with open(LATEST_PATH,encoding="utf8") as f:
+            if tanggal < json.load(f)["sourceDate"]:
+                raise ValueError("Tanggal sumber mundur")
+    berau_points = merge_points([],berau_points)
     latest_payload = {
         "updatedAt": raw.get("updatedAt"),
         "scrapedAt": now_wita.isoformat(),
@@ -101,8 +127,7 @@ def main():
         "totalBerau": len(berau_points),
         "points": enrich_desa([display_point(p) for p in berau_points]),
     }
-    with open(LATEST_PATH, "w", encoding="utf-8") as f:
-        json.dump(latest_payload, f, ensure_ascii=False, indent=2)
+
 
     day_path = os.path.join(HISTORY_DIR, f"{tanggal}.json")
     old = []
@@ -110,8 +135,10 @@ def main():
         with open(day_path, "r", encoding="utf-8") as f:
             old = json.load(f)
     merged = merge_points(old, berau_points)
-    with open(day_path, "w", encoding="utf-8") as f:
-        json.dump(merged, f, ensure_ascii=False, indent=2)
+    for path, payload in [(day_path,merged),(LATEST_PATH,latest_payload)]:
+        with open(path+".tmp","w",encoding="utf8") as f:
+            json.dump(payload,f,ensure_ascii=False,indent=2,allow_nan=False)
+        os.replace(path+".tmp",path)
 
     print(f"[OK] {tanggal}: {len(berau_points)} titik dari API, arsip hari ini {len(merged)} titik "
           f"(sebelumnya {len(old)}), se-Kaltim {latest_payload['totalKaltim']}")

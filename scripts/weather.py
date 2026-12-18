@@ -32,6 +32,8 @@ def get(url, **params):
                 js = json.loads(r.read().decode("utf-8"))
             df = pd.DataFrame(js["daily"]).rename(columns=RENAME)
             df["tanggal"] = pd.to_datetime(df["tanggal"])
+            if df.empty or df.tanggal.duplicated().any() or df[list(RENAME.values())].isna().any().any() or (df.rain<0).any():
+                raise ValueError("Cuaca tidak lengkap")
             return df
         except Exception as e:
             last = repr(e)
