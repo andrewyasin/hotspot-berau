@@ -22,7 +22,8 @@ try:                       # lapisan kampung/kelurahan bersifat opsional
     from geo import load_desa
     DESA = load_desa()
 except ImportError:        # shapely belum terpasang
-    DESA = None
+    from polygon import Villages
+    DESA = Villages()
 
 COLS = ["tanggal", "waktu", "kecamatan", "desa", "kecamatan_peta", "lat", "lon", "satelit", "instrumen",
         "sumber", "level", "confidence"]
@@ -75,7 +76,8 @@ def clean(raw):
 
 def make_marts(d, dates):
     all_days = pd.date_range(dates[0], dates[-1], freq="D").strftime("%Y-%m-%d")
-    kecs = sorted(d["kecamatan"].unique())
+    with open(os.path.join(DATA,"boundary","kecamatan_berau.geojson"), encoding="utf8") as f:
+        kecs = sorted(set(d["kecamatan"]) | {norm_kecamatan(x["properties"]["kecamatan"]) for x in json.load(f)["features"]})
 
     g = d.groupby(["kecamatan", "tanggal"]).agg(
         n_all=("lat", "size"),
@@ -83,7 +85,7 @@ def make_marts(d, dates):
         n_noaa20=("satelit", lambda s: int((s == "NOAA20").sum())),
         n_tinggi=("level", lambda s: int((s == "Tinggi").sum())),
     ).reset_index()
-    grid = pd.MultiIndex.from_product([kecs, all_days], names=["kecamatan", "tanggal"]).to_frame(index=False)
+    grid = pd.MultiIndex.from_product([kecs, dates], names=["kecamatan", "tanggal"]).to_frame(index=False)
     m = grid.merge(g, how="left", on=["kecamatan", "tanggal"])
     for c in ["n_all", "n_viirs", "n_noaa20", "n_tinggi"]:
         m[c] = m[c].fillna(0).astype(int)
@@ -173,8 +175,9 @@ def main():
     raw = raw[raw["kabupaten"].isin(["BERAU"])]
     d, stats = clean(raw)
     m, sat, all_days = make_marts(d, dates)
-    hist = make_history(d, all_days)
+    hist = make_history(d, dates)
     quality = make_quality(d, dates, all_days, stats, hist)
+    quality["tanpa_arsip"] = sorted(set(all_days)-set(dates))
 
     os.makedirs(CLEAN_DIR, exist_ok=True)
     os.makedirs(MART_DIR, exist_ok=True)

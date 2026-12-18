@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 from common import RAW_FIRMS, RAW_WEATHER, START_DATE, today_wita
-from geo import Boundary
+
 
 H = 7  # horizon prediksi (hari)
 FEATS = ["h7", "h14", "h30", "rain7", "rain14", "rain30", "dry_days",
@@ -18,6 +18,7 @@ def load_firms_daily(boundary=None):
     files = sorted(glob.glob(os.path.join(RAW_FIRMS, "NOAA20", "*.csv")))
     if not files:
         raise SystemExit("Arsip FIRMS kosong. Jalankan scripts/firms.py backfill dulu.")
+    from geo import Boundary
     b = boundary or Boundary()
     d = pd.concat((pd.read_csv(f, dtype={"acq_time": str}) for f in files), ignore_index=True)
     d = d.drop_duplicates(["latitude", "longitude", "acq_date", "acq_time"])
@@ -42,8 +43,14 @@ def build_frame(n, kecs, wx):
     days = pd.date_range(START_DATE, today, freq="D")
     grid = pd.MultiIndex.from_product([kecs, days], names=["kecamatan", "tanggal"]).to_frame(index=False)
     df = grid.merge(n, how="left", on=["kecamatan", "tanggal"])
-    df["n"] = df["n"].fillna(0)
-    df["lengkap"] = df["tanggal"] < today          # hari berjalan belum lengkap
+    # Only infer zeros on days with independently documented full WITA coverage.
+    coverage = os.path.join(RAW_FIRMS,"coverage.csv")
+    if not os.path.isfile(coverage):
+        raise ValueError("Perlu coverage.csv berisi tanggal WITA terverifikasi")
+    known = pd.read_csv(coverage,parse_dates=["tanggal"])
+    valid = df.tanggal.isin(known.loc[known.complete.eq(1),"tanggal"]) & (df.tanggal<today)
+    df["n"] = df["n"].fillna(0).where(valid)
+    df["lengkap"] = valid          # hari berjalan belum lengkap
     df = df.merge(wx, how="left", on=["kecamatan", "tanggal"]).sort_values(["kecamatan", "tanggal"]).reset_index(drop=True)
 
     g = df.groupby("kecamatan")

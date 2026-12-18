@@ -11,7 +11,7 @@ import joblib
 import numpy as np
 import pandas as pd
 
-from common import DATA, MODEL_DIR, WITA
+from common import DATA, MODEL_DIR, WITA, today_wita
 from features import FEATS, H, load_frame
 from geo import Boundary
 from datetime import datetime
@@ -28,6 +28,8 @@ def main():
     meta = json.load(open(os.path.join(MODEL_DIR, "meta.json"), encoding="utf-8"))
     df = load_frame()
     last = df.loc[df["lengkap"], "tanggal"].max()
+    if pd.isna(last) or last != pd.Timestamp(today_wita()) - pd.Timedelta(days=1):
+        raise SystemExit("Cakupan kemarin belum terverifikasi")
     cur = df[df["tanggal"] == last].copy()
     if cur[FEATS].isna().any().any():
         bad = cur.loc[cur[FEATS].isna().any(axis=1), "kecamatan"].tolist()

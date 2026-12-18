@@ -67,6 +67,8 @@ def main(split_arg=None):
 
     tr = lab[lab["tanggal"] < split - pd.Timedelta(days=H)]
     te = lab[lab["tanggal"] >= split].copy()
+    if tr.tanggal.nunique()<365 or te.tanggal.nunique()<90 or te.y7.nunique()<2:
+        raise ValueError("Riwayat latih atau uji belum memadai")
     print(f"[model] latih {tr['tanggal'].min().date()}..{tr['tanggal'].max().date()} ({len(tr)} baris); "
           f"uji {te['tanggal'].min().date()}..{te['tanggal'].max().date()} ({len(te)} baris)")
 
