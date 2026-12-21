@@ -1,19 +1,19 @@
 {
   "batas": {
     "kampung_kelurahan": 109,
-    "titik_dalam_batas": 6038,
+    "titik_dalam_batas": 6039,
     "titik_luar_batas": 29,
     "kecamatan_cocok_persen": 93.0
   },
   "periode": {
     "mulai": "2026-09-04",
-    "akhir": "2026-12-20",
-    "hari": 108,
-    "hari_berarsip": 108
+    "akhir": "2026-12-21",
+    "hari": 109,
+    "hari_berarsip": 109
   },
   "baris": {
-    "mentah": 6067,
-    "setelah_dedup": 6067,
+    "mentah": 6068,
+    "setelah_dedup": 6068,
     "kecamatan_diseragamkan": 123,
     "satelit_diseragamkan": 123
   },
@@ -41,10 +41,10 @@
     },
     "NOAA21": {
       "instrumen": "VIIRS",
-      "titik": 266,
-      "hari_aktif": 40,
+      "titik": 267,
+      "hari_aktif": 41,
       "pertama": "2026-11-02",
-      "terakhir": "2026-12-15"
+      "terakhir": "2026-12-21"
     },
     "SNPP": {
       "instrumen": "VIIRS",
@@ -72,7 +72,6 @@
   ],
   "catatan": [
     "NOAA20 tidak muncul lagi sejak 2026-12-17; jumlah harian sebelum dan sesudah tanggal ini tidak sebanding.",
-    "NOAA21 tidak muncul lagi sejak 2026-12-15; jumlah harian sebelum dan sesudah tanggal ini tidak sebanding.",
     "NOAA21 baru muncul sejak 2026-11-02.",
     "SNPP tidak muncul lagi sejak 2026-11-01; jumlah harian sebelum dan sesudah tanggal ini tidak sebanding.",
     "Hari dengan 0 titik (perlu diverifikasi, bisa berupa celah sumber data): 2026-09-16, 2026-11-12, 2026-11-13, 2026-12-16, 2026-12-18, 2026-12-19, 2026-12-20.",

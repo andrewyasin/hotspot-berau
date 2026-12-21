@@ -1,0 +1,14 @@
+[
+  {
+    "lat": 2.096,
+    "lon": 117.6611,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "SAMBALIUNG",
+    "tanggal": "2026-12-21",
+    "waktu": "00:06"
+  }
+]

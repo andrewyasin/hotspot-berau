@@ -1,8 +1,23 @@
 {
-  "updatedAt": "2026-12-20T20:35:13.328Z",
-  "scrapedAt": "2026-12-21T04:38:24.648955+08:00",
-  "sourceDate": "2026-12-20",
-  "totalKaltim": 57,
-  "totalBerau": 0,
-  "points": []
+  "updatedAt": "2026-12-21T02:05:04.501Z",
+  "scrapedAt": "2026-12-21T10:28:47.011607+08:00",
+  "sourceDate": "2026-12-21",
+  "totalKaltim": 15,
+  "totalBerau": 1,
+  "points": [
+    {
+      "lat": 2.096,
+      "lon": 117.6611,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA21",
+      "kabupaten": "BERAU",
+      "kecamatan": "SAMBALIUNG",
+      "tanggal": "2026-12-21",
+      "waktu": "00:06",
+      "desa": "Tanjung Perangat",
+      "kecamatan_peta": "SAMBALIUNG"
+    }
+  ]
 }

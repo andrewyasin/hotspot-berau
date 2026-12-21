@@ -2157,5 +2157,18 @@
     "by_kecamatan": {},
     "by_level": {},
     "by_satelit": {}
+  },
+  {
+    "date": "2026-12-21",
+    "total": 1,
+    "by_kecamatan": {
+      "SAMBALIUNG": 1
+    },
+    "by_level": {
+      "Sedang": 1
+    },
+    "by_satelit": {
+      "NOAA21": 1
+    }
   }
 ]
