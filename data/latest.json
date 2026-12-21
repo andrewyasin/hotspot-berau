@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-12-21T13:05:02.979Z",
-  "scrapedAt": "2026-12-21T21:25:59.127734+08:00",
+  "updatedAt": "2026-12-21T23:35:13.203Z",
+  "scrapedAt": "2026-12-22T07:45:16.334528+08:00",
   "sourceDate": "2026-12-21",
-  "totalKaltim": 171,
-  "totalBerau": 1,
+  "totalKaltim": 198,
+  "totalBerau": 3,
   "points": [
     {
       "lat": 2.096,
@@ -18,6 +18,34 @@
       "waktu": "00:06",
       "desa": "Tanjung Perangat",
       "kecamatan_peta": "SAMBALIUNG"
+    },
+    {
+      "lat": 1.6899,
+      "lon": 117.184,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA21",
+      "kabupaten": "BERAU",
+      "kecamatan": "KELAY",
+      "tanggal": "2026-12-21",
+      "waktu": "23:45",
+      "desa": "Muara Lesan",
+      "kecamatan_peta": "KELAY"
+    },
+    {
+      "lat": 1.6966,
+      "lon": 117.1849,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA21",
+      "kabupaten": "BERAU",
+      "kecamatan": "KELAY",
+      "tanggal": "2026-12-21",
+      "waktu": "23:45",
+      "desa": "Muara Lesan",
+      "kecamatan_peta": "KELAY"
     }
   ]
 }

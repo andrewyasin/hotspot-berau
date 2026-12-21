@@ -2160,15 +2160,16 @@
   },
   {
     "date": "2026-12-21",
-    "total": 1,
+    "total": 3,
     "by_kecamatan": {
+      "KELAY": 2,
       "SAMBALIUNG": 1
     },
     "by_level": {
-      "Sedang": 1
+      "Sedang": 3
     },
     "by_satelit": {
-      "NOAA21": 1
+      "NOAA21": 3
     }
   }
 ]

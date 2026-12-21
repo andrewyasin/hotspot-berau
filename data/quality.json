@@ -1,7 +1,7 @@
 {
   "batas": {
     "kampung_kelurahan": 109,
-    "titik_dalam_batas": 6039,
+    "titik_dalam_batas": 6041,
     "titik_luar_batas": 29,
     "kecamatan_cocok_persen": 93.0
   },
@@ -12,8 +12,8 @@
     "hari_berarsip": 109
   },
   "baris": {
-    "mentah": 6068,
-    "setelah_dedup": 6068,
+    "mentah": 6070,
+    "setelah_dedup": 6070,
     "kecamatan_diseragamkan": 123,
     "satelit_diseragamkan": 123
   },
@@ -41,7 +41,7 @@
     },
     "NOAA21": {
       "instrumen": "VIIRS",
-      "titik": 267,
+      "titik": 269,
       "hari_aktif": 41,
       "pertama": "2026-11-02",
       "terakhir": "2026-12-21"

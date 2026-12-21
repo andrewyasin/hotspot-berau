@@ -10,5 +10,29 @@
     "kecamatan": "SAMBALIUNG",
     "tanggal": "2026-12-21",
     "waktu": "00:06"
+  },
+  {
+    "lat": 1.6899,
+    "lon": 117.184,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "KELAY",
+    "tanggal": "2026-12-21",
+    "waktu": "23:45"
+  },
+  {
+    "lat": 1.6966,
+    "lon": 117.1849,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "KELAY",
+    "tanggal": "2026-12-21",
+    "waktu": "23:45"
   }
 ]
