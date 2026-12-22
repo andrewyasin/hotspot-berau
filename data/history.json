@@ -2171,5 +2171,19 @@
     "by_satelit": {
       "NOAA21": 3
     }
+  },
+  {
+    "date": "2026-12-22",
+    "total": 2,
+    "by_kecamatan": {
+      "KELAY": 1,
+      "SAMBALIUNG": 1
+    },
+    "by_level": {
+      "Sedang": 2
+    },
+    "by_satelit": {
+      "NOAA20": 2
+    }
   }
 ]
