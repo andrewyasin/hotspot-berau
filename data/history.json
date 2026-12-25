@@ -2210,9 +2210,15 @@
   },
   {
     "date": "2026-12-25",
-    "total": 0,
-    "by_kecamatan": {},
-    "by_level": {},
-    "by_satelit": {}
+    "total": 1,
+    "by_kecamatan": {
+      "PULAU DERAWAN": 1
+    },
+    "by_level": {
+      "Sedang": 1
+    },
+    "by_satelit": {
+      "NOAA20": 1
+    }
   }
 ]

@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "lat": 2.2672,
+    "lon": 118.0004,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "PULAU DERAWAN",
+    "tanggal": "2026-12-25",
+    "waktu": "12:29"
+  }
+]
