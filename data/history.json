@@ -2220,5 +2220,12 @@
     "by_satelit": {
       "NOAA20": 1
     }
+  },
+  {
+    "date": "2026-12-26",
+    "total": 0,
+    "by_kecamatan": {},
+    "by_level": {},
+    "by_satelit": {}
   }
 ]

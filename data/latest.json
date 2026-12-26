@@ -1,23 +1,8 @@
 {
-  "updatedAt": "2026-12-25T21:35:12.046Z",
-  "scrapedAt": "2026-12-26T06:03:54.627933+08:00",
-  "sourceDate": "2026-12-25",
-  "totalKaltim": 57,
-  "totalBerau": 1,
-  "points": [
-    {
-      "lat": 2.2672,
-      "lon": 118.0004,
-      "confidence": 8,
-      "level": "sedang",
-      "levelName": "Sedang",
-      "satelit": "NOAA20",
-      "kabupaten": "BERAU",
-      "kecamatan": "PULAU DERAWAN",
-      "tanggal": "2026-12-25",
-      "waktu": "12:29",
-      "desa": "Teluk Semanting",
-      "kecamatan_peta": "PULAU DERAWAN"
-    }
-  ]
+  "updatedAt": "2026-12-26T03:05:03.228Z",
+  "scrapedAt": "2026-12-26T11:15:30.587689+08:00",
+  "sourceDate": "2026-12-26",
+  "totalKaltim": 19,
+  "totalBerau": 0,
+  "points": []
 }
