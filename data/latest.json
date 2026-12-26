@@ -1,8 +1,65 @@
 {
-  "updatedAt": "2026-12-26T03:05:03.228Z",
-  "scrapedAt": "2026-12-26T11:15:30.587689+08:00",
+  "updatedAt": "2026-12-26T11:35:02.822Z",
+  "scrapedAt": "2026-12-26T19:51:13.992478+08:00",
   "sourceDate": "2026-12-26",
-  "totalKaltim": 19,
-  "totalBerau": 0,
-  "points": []
+  "totalKaltim": 120,
+  "totalBerau": 4,
+  "points": [
+    {
+      "lat": 2.2706,
+      "lon": 117.9971,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "PULAU DERAWAN",
+      "tanggal": "2026-12-26",
+      "waktu": "12:10",
+      "desa": "Teluk Semanting",
+      "kecamatan_peta": "PULAU DERAWAN"
+    },
+    {
+      "lat": 2.2737,
+      "lon": 117.9996,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "PULAU DERAWAN",
+      "tanggal": "2026-12-26",
+      "waktu": "12:10",
+      "desa": "Tanjung Batu",
+      "kecamatan_peta": "PULAU DERAWAN"
+    },
+    {
+      "lat": 2.2752,
+      "lon": 117.9964,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "PULAU DERAWAN",
+      "tanggal": "2026-12-26",
+      "waktu": "12:10",
+      "desa": "Teluk Semanting",
+      "kecamatan_peta": "PULAU DERAWAN"
+    },
+    {
+      "lat": 2.2713,
+      "lon": 117.9955,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "AQUA",
+      "kabupaten": "BERAU",
+      "kecamatan": "PULAU DERAWAN",
+      "tanggal": "2026-12-26",
+      "waktu": "14:56",
+      "desa": "Teluk Semanting",
+      "kecamatan_peta": "PULAU DERAWAN"
+    }
+  ]
 }

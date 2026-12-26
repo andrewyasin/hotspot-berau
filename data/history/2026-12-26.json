@@ -1,1 +1,50 @@
-[]
+[
+  {
+    "lat": 2.2706,
+    "lon": 117.9971,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "PULAU DERAWAN",
+    "tanggal": "2026-12-26",
+    "waktu": "12:10"
+  },
+  {
+    "lat": 2.2737,
+    "lon": 117.9996,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "PULAU DERAWAN",
+    "tanggal": "2026-12-26",
+    "waktu": "12:10"
+  },
+  {
+    "lat": 2.2752,
+    "lon": 117.9964,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "PULAU DERAWAN",
+    "tanggal": "2026-12-26",
+    "waktu": "12:10"
+  },
+  {
+    "lat": 2.2713,
+    "lon": 117.9955,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "AQUA",
+    "kabupaten": "BERAU",
+    "kecamatan": "PULAU DERAWAN",
+    "tanggal": "2026-12-26",
+    "waktu": "14:56"
+  }
+]
