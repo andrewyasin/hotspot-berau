@@ -2223,16 +2223,18 @@
   },
   {
     "date": "2026-12-26",
-    "total": 4,
+    "total": 5,
     "by_kecamatan": {
-      "PULAU DERAWAN": 4
+      "PULAU DERAWAN": 4,
+      "KELAY": 1
     },
     "by_level": {
-      "Sedang": 4
+      "Sedang": 5
     },
     "by_satelit": {
       "NOAA20": 3,
-      "AQUA": 1
+      "AQUA": 1,
+      "NOAA21": 1
     }
   }
 ]
