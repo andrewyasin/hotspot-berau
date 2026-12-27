@@ -2236,5 +2236,18 @@
       "AQUA": 1,
       "NOAA21": 1
     }
+  },
+  {
+    "date": "2026-12-27",
+    "total": 1,
+    "by_kecamatan": {
+      "KELAY": 1
+    },
+    "by_level": {
+      "Sedang": 1
+    },
+    "by_satelit": {
+      "NOAA20": 1
+    }
   }
 ]
