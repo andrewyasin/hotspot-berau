@@ -39,6 +39,8 @@ def main():
         raise ValueError('Periksa dimensi')
     result=dict(rows=rows,days=days,bounds=boundaries,areas=areas,q=quality,
                 updated=latest['scrapedAt'],source=latest['updatedAt'],bench=benchmark(days,rows,areas))
+    from monthly import generate
+    generate(D, days)
     tmp=D/'snapshot.tmp'
     tmp.write_text('window.BERAU='+json.dumps(result,separators=(',',':'),allow_nan=False)+';\n',encoding='utf8')
     os.replace(tmp,D/'snapshot.js')
