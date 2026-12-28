@@ -1,23 +1,8 @@
 {
-  "updatedAt": "2026-12-27T21:05:12.463Z",
-  "scrapedAt": "2026-12-28T05:32:41.786073+08:00",
-  "sourceDate": "2026-12-27",
-  "totalKaltim": 67,
-  "totalBerau": 1,
-  "points": [
-    {
-      "lat": 1.5319,
-      "lon": 117.117,
-      "confidence": 8,
-      "level": "sedang",
-      "levelName": "Sedang",
-      "satelit": "NOAA20",
-      "kabupaten": "BERAU",
-      "kecamatan": "KELAY",
-      "tanggal": "2026-12-27",
-      "waktu": "00:49",
-      "desa": "Merapun",
-      "kecamatan_peta": "KELAY"
-    }
-  ]
+  "updatedAt": "2026-12-28T03:05:03.197Z",
+  "scrapedAt": "2026-12-28T11:06:41.447672+08:00",
+  "sourceDate": "2026-12-28",
+  "totalKaltim": 34,
+  "totalBerau": 0,
+  "points": []
 }
