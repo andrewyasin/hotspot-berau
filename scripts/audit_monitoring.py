@@ -58,10 +58,14 @@ def audit(data=DATA):
     empty = sorted(dates - active.keys())
     if set(empty) != set(quality["hari_kosong"]) or quality["baris"]["setelah_dedup"] != len(detail):
         raise ValueError("Ringkasan kualitas berbeda dari detail")
-    fetched, updated = (datetime.fromisoformat(latest[k]) for k in ("scrapedAt", "updatedAt"))
-    if fetched.utcoffset() is None or updated.utcoffset() is None:
-        raise ValueError("Zona waktu tidak tersedia")
-    lag = (fetched - updated).total_seconds()
+    fetched = datetime.fromisoformat(latest["scrapedAt"])
+    if fetched.utcoffset() is None:
+        raise ValueError("Zona waktu pengambilan tidak tersedia")
+    lag = None
+    if latest.get("updatedAt"):
+        updated = datetime.fromisoformat(latest["updatedAt"])
+        if updated.utcoffset() is not None:
+            lag = round((fetched - updated).total_seconds(), 1)
     outside = sum(not r["desa"].strip() for r in detail)
     mismatch = sum(bool(r["kecamatan_peta"]) and r["kecamatan_peta"] != r["kecamatan"] for r in detail)
     warnings = []
@@ -69,14 +73,14 @@ def audit(data=DATA):
         warnings.append("Verifikasi tanggal kosong dan kelengkapan arsip")
     if outside or mismatch:
         warnings.append("Tinjau perbedaan spasial bersama pengampu peta")
-    if lag < 0 or lag > 6 * 3600 or latest["sourceDate"] != last.isoformat():
+    if lag is None or lag < 0 or lag > 6 * 3600 or latest["sourceDate"] != last.isoformat():
         warnings.append("Periksa waktu sumber dan pengambilan")
     return dict(periode=period, deteksi=len(detail), level=dict(levels), hari_aktif=len(active),
                 hari_kosong=empty, tanpa_arsip=sorted(missing), sel_diperiksa=len(grid)*4,
                 kecamatan_aktif=len({r["kecamatan"] for r in detail}),
                 tanpa_kampung=outside, beda_kecamatan_terpetakan=mismatch,
-                tanggal_sumber=latest["sourceDate"], updatedAt=latest["updatedAt"],
-                scrapedAt=latest["scrapedAt"], jeda_detik=round(lag, 1), catatan=warnings)
+                tanggal_sumber=latest["sourceDate"], updatedAt=latest.get("updatedAt"),
+                scrapedAt=latest["scrapedAt"], jeda_detik=lag, catatan=warnings)
 
 
 if __name__ == "__main__":
