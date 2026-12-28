@@ -6,6 +6,8 @@ Dashboard ini membantu masyarakat dan perangkat daerah melihat kapan dan di mana
 
 > **Satu lokasi dapat terdeteksi beberapa kali.** Jumlah deteksi tidak sama dengan jumlah kebakaran. Kejadian kebakaran perlu dikonfirmasi di lapangan.
 
+[Cara membaca indikator](#arti-empat-indikator) · [Evaluasi bulanan](#evaluasi-bulanan) · [Integrasi Google Sheets](#menggunakan-data-di-google-sheets-dan-data-studio) · [Panduan pengelola](#panduan-pengelola)
+
 ## Membaca laporan
 
 Pilih periode, lalu gunakan filter kecamatan, kampung / kelurahan, tingkat kepercayaan atau satelit. Gunakan **Reset** untuk kembali ke tampilan awal. Jika akses laporan Google dibatasi, gunakan dashboard web.
@@ -46,9 +48,30 @@ Peta laporan Google memakai skala tetap. Perbesar seluruh laporan agar titik dan
 
 1. Skrip memeriksa respons BMKG, menyaring Kabupaten Berau dan menggabungkan hasil ke arsip tanggal sumber.
 2. Proses pengolahan menghapus duplikat berdasarkan lintang, bujur, tanggal, waktu dan satelit. Deteksi pada waktu atau satelit berbeda tetap dihitung.
-3. Setelah validasi, alur kerja menyimpan CSV dan snapshot web. Google Data Studio membaca data melalui Google Sheets.
+3. Setelah validasi, proses publikasi mencocokkan rekap dengan data detail, menyusun evaluasi bulanan dan menghasilkan snapshot web. GitHub Actions menyimpan perubahan di folder `data/`. Google Data Studio membaca CSV melalui Google Sheets.
 
 Bandingkan tanggal sumber di [latest.json](data/latest.json) dengan periode yang dipilih. Tanggal deteksi terakhir bisa lebih lama daripada tanggal pengambilan. Pintasan 7 dan 30 hari pada dashboard web berakhir pada tanggal arsip terakhir. Samakan rentang tanggal dan filter sebelum membandingkan kedua dashboard.
+
+## Evaluasi bulanan
+
+Laporan mutu diperbarui **setiap kali proses publikasi data berhasil**. Anda tidak perlu menunggu akhir bulan atau menjalankan komputer pribadi. Angka bulan berjalan masih dapat berubah.
+
+Untuk melihat hasilnya, buka folder `data/evaluasi/` pada branch `main` di GitHub, lalu pilih tahun dan bulan yang ingin diperiksa. Folder ini dibuat saat proses publikasi pertama yang memuat fitur evaluasi berhasil menyimpan hasilnya. Jika belum muncul, periksa [riwayat pengambilan BMKG](https://github.com/andrewyasin/hotspot-berau/actions/workflows/scrape.yml) dan langkah penyimpanan data.
+
+| Berkas | Kegunaan |
+| --- | --- |
+| `YYYY-MM.md` | Baca ringkasan satu bulan, misalnya `2026-11.md` untuk November 2026. Tersedia jumlah deteksi per kecamatan, kategori kepercayaan, hari aktif dan catatan mutu. |
+| `rekap.json` | Bandingkan hasil pemeriksaan seluruh arsip, rekap antarbulan dan statistik jeda pengambilan. |
+| `pengambilan.json` | Telusuri waktu pembaruan API dan pengambilan yang berhasil dicatat. Pemrosesan ulang dengan waktu pengambilan yang sama tidak menambah sampel. |
+
+### Menafsirkan hasil
+
+- **Hari aktif** memiliki setidaknya satu deteksi. **Hari berarsip dengan nol deteksi** memiliki arsip tanpa catatan titik panas di Berau. **Hari tanpa arsip** belum dapat dinilai. Periksa juga apakah tanggal itu mendahului awal pengamatan.
+- **Arsip lengkap menurut tanggal** berarti setiap tanggal kalender memiliki arsip. Kelengkapan lintasan satelit tetap perlu diperiksa. Bandingkan periode dengan cakupan tanggal dan sensor yang sepadan.
+- **Selisih wilayah** menunjukkan perbedaan antara label kecamatan sumber dan hasil pencocokan koordinat dengan peta indikatif. Periksa titik tanpa label kampung / kelurahan secara terpisah.
+- **Jeda pengambilan** dihitung dari waktu pembaruan API (`updatedAt`) hingga pengambilan (`scrapedAt`). Median dan persentil ke-95 memakai seluruh sampel valid yang tersimpan. Periksa jumlah sampel sebelum menilai kinerja. Waktu hingga data terlihat di dashboard dan kegagalan proses perlu diperiksa terpisah.
+
+Lihat [panduan pemeriksaan berkala dan contoh hasil uji](docs/pemeriksaan-berkala.md) untuk menelusuri temuan dan mencatat tindak lanjut. Simpan catatan rapat dan bukti penggunaan internal di penyimpanan instansi.
 
 ## Menggunakan data di Google Sheets dan Data Studio
 
@@ -88,11 +111,21 @@ Pilih tanggal atau pintasan 7 hari, 30 hari, atau semua tanggal. Pintasan berakh
 - `data/history/YYYY-MM-DD.json` menyimpan gabungan pengambilan pada tanggal sumber. `data/latest.json` menyimpan respons terakhir yang disaring. Jumlah keduanya dapat berbeda.
 - `scripts/common.py` menyeragamkan dimensi. `geo.py` memakai Shapely dan `polygon.py` menyediakan alternatif untuk pelabelan kampung tanpa Shapely.
 - `scripts/build.py` menghasilkan data bersih, mart, histori dan kualitas. `checks.py` dan `publish.py` memeriksa konsistensi sebelum menghasilkan `data/snapshot.js`. Tampilan web memakai satu snapshot agar tidak mencampur versi tabel.
+- [`scripts/audit_monitoring.py`](scripts/audit_monitoring.py) memeriksa rincian dan rekap. [`scripts/monthly.py`](scripts/monthly.py) menyusun laporan per bulan dan mencatat jeda pengambilan saat dipanggil oleh `scripts/publish.py`.
 - `scripts/firms.py`, `weather.py`, `features.py`, `model.py` dan `predict.py` adalah alur riset terpisah. Tidak ada keluaran model yang otomatis menjadi prakiraan publik.
 
 ### Operasi rutin
 
 Gunakan Python 3.11 seperti pada workflow pengambilan data dan lingkungan virtual terpisah. Untuk pemantauan cukup pasang `python -m pip install "pandas>=2.2,<4" "shapely>=2,<3"`. Untuk riset gunakan `python -m pip install -r requirements.txt`. Selalu kerjakan di branch terpisah. Jangan menyalin folder data lama di atas arsip terbaru.
+
+Untuk memeriksa data yang sudah tersedia tanpa mengambil data baru atau menulis ulang laporan, jalankan perintah berikut dari akar repositori.
+
+```sh
+python scripts/audit_monitoring.py
+python -m unittest discover -s tests -p "test_mon*.py" -v
+```
+
+Untuk membangun ulang keluaran, gunakan urutan berikut. Lewati langkah pertama jika hanya mengolah arsip yang ada.
 
 ```sh
 # Hanya untuk pengambilan baru dari API
@@ -104,6 +137,8 @@ python scripts/checks.py
 python scripts/publish.py
 python -m unittest discover -s tests
 ```
+
+Sebelum menerbitkan snapshot, proses mencocokkan empat hitungan untuk setiap kecamatan dan tanggal berarsip, yaitu total deteksi, kepercayaan tinggi, VIIRS dan NOAA20. Jika hitungan berbeda, proses berhenti sebelum commit otomatis. Periksa pesan kesalahan, telusuri rincian pada tanggal dan kecamatan terkait, lalu ulangi validasi. Catatan hari kosong dan perbedaan spasial tetap perlu ditinjau meskipun semua hitungan cocok.
 
 Uji antarmuka memakai Node 22 atau lebih baru, Chrome dan Playwright lokal (`npm install --no-save --package-lock=false playwright`). Jalankan `node tests/browser.cjs` dan `node tests/http.cjs`. Angka regresi pada kedua tes browser mengikuti snapshot 18 Desember 2026. Hitung ulang nilai acuan dari CSV saat mengganti periode. Uji HTTP memakai server loopback dan menyimulasikan kehilangan snapshot.
 
