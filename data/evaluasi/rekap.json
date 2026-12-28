@@ -1,0 +1,197 @@
+{
+  "audit": {
+    "beda_kecamatan_terpetakan": 423,
+    "catatan": [
+      "Verifikasi tanggal kosong dan kelengkapan arsip",
+      "Tinjau perbedaan spasial bersama pengampu peta"
+    ],
+    "deteksi": 6085,
+    "hari_aktif": 107,
+    "hari_kosong": [
+      "2026-09-16",
+      "2026-11-12",
+      "2026-11-13",
+      "2026-12-16",
+      "2026-12-18",
+      "2026-12-19",
+      "2026-12-20",
+      "2026-12-24",
+      "2026-12-28"
+    ],
+    "jeda_detik": 546.8,
+    "kecamatan_aktif": 12,
+    "level": {
+      "Rendah": 282,
+      "Sedang": 5424,
+      "Tinggi": 379
+    },
+    "periode": {
+      "akhir": "2026-12-28",
+      "hari": 116,
+      "hari_berarsip": 116,
+      "mulai": "2026-09-04"
+    },
+    "scrapedAt": "2026-12-28T22:44:09.313374+08:00",
+    "sel_diperiksa": 6032,
+    "tanggal_sumber": "2026-12-28",
+    "tanpa_arsip": [],
+    "tanpa_kampung": 29,
+    "updatedAt": "2026-12-28T14:35:02.562Z"
+  },
+  "bulanan": [
+    {
+      "beda_kecamatan": 293,
+      "bulan": "2026-09",
+      "deteksi": 4448,
+      "hari_aktif": 26,
+      "hari_berarsip": 27,
+      "hari_kalender": 30,
+      "kecamatan_aktif": 12,
+      "nilai_rekap_diperiksa": 1404,
+      "per_kecamatan": {
+        "BATU PUTIH": 71,
+        "BIATAN": 222,
+        "BIDUK-BIDUK": 125,
+        "GUNUNG TABUR": 407,
+        "KELAY": 539,
+        "MARATUA": 0,
+        "PULAU DERAWAN": 1042,
+        "SAMBALIUNG": 391,
+        "SEGAH": 875,
+        "TABALAR": 300,
+        "TALISAYAN": 362,
+        "TANJUNG REDEB": 1,
+        "TELUK BAYUR": 113
+      },
+      "rendah": 243,
+      "sedang": 3904,
+      "status": "Bulan lampau, arsip parsial",
+      "tanggal_arsip_nol": [
+        "2026-09-16"
+      ],
+      "tanggal_tanpa_arsip": [
+        "2026-09-01",
+        "2026-09-02",
+        "2026-09-03"
+      ],
+      "tanpa_kampung": 20,
+      "terpetakan": 4428,
+      "tinggi": 301
+    },
+    {
+      "beda_kecamatan": 86,
+      "bulan": "2026-10",
+      "deteksi": 1071,
+      "hari_aktif": 31,
+      "hari_berarsip": 31,
+      "hari_kalender": 31,
+      "kecamatan_aktif": 11,
+      "nilai_rekap_diperiksa": 1612,
+      "per_kecamatan": {
+        "BATU PUTIH": 39,
+        "BIATAN": 91,
+        "BIDUK-BIDUK": 39,
+        "GUNUNG TABUR": 87,
+        "KELAY": 68,
+        "MARATUA": 0,
+        "PULAU DERAWAN": 94,
+        "SAMBALIUNG": 112,
+        "SEGAH": 163,
+        "TABALAR": 163,
+        "TALISAYAN": 193,
+        "TANJUNG REDEB": 0,
+        "TELUK BAYUR": 22
+      },
+      "rendah": 32,
+      "sedang": 978,
+      "status": "Bulan lampau, arsip lengkap menurut tanggal",
+      "tanggal_arsip_nol": [],
+      "tanggal_tanpa_arsip": [],
+      "tanpa_kampung": 6,
+      "terpetakan": 1065,
+      "tinggi": 61
+    },
+    {
+      "beda_kecamatan": 35,
+      "bulan": "2026-11",
+      "deteksi": 427,
+      "hari_aktif": 28,
+      "hari_berarsip": 30,
+      "hari_kalender": 30,
+      "kecamatan_aktif": 11,
+      "nilai_rekap_diperiksa": 1560,
+      "per_kecamatan": {
+        "BATU PUTIH": 26,
+        "BIATAN": 37,
+        "BIDUK-BIDUK": 15,
+        "GUNUNG TABUR": 12,
+        "KELAY": 44,
+        "MARATUA": 0,
+        "PULAU DERAWAN": 2,
+        "SAMBALIUNG": 46,
+        "SEGAH": 84,
+        "TABALAR": 106,
+        "TALISAYAN": 36,
+        "TANJUNG REDEB": 0,
+        "TELUK BAYUR": 19
+      },
+      "rendah": 7,
+      "sedang": 404,
+      "status": "Bulan lampau, arsip lengkap menurut tanggal",
+      "tanggal_arsip_nol": [
+        "2026-11-12",
+        "2026-11-13"
+      ],
+      "tanggal_tanpa_arsip": [],
+      "tanpa_kampung": 0,
+      "terpetakan": 427,
+      "tinggi": 16
+    },
+    {
+      "beda_kecamatan": 9,
+      "bulan": "2026-12",
+      "deteksi": 139,
+      "hari_aktif": 22,
+      "hari_berarsip": 28,
+      "hari_kalender": 31,
+      "kecamatan_aktif": 11,
+      "nilai_rekap_diperiksa": 1456,
+      "per_kecamatan": {
+        "BATU PUTIH": 4,
+        "BIATAN": 8,
+        "BIDUK-BIDUK": 5,
+        "GUNUNG TABUR": 4,
+        "KELAY": 20,
+        "MARATUA": 0,
+        "PULAU DERAWAN": 7,
+        "SAMBALIUNG": 34,
+        "SEGAH": 22,
+        "TABALAR": 11,
+        "TALISAYAN": 13,
+        "TANJUNG REDEB": 0,
+        "TELUK BAYUR": 11
+      },
+      "rendah": 0,
+      "sedang": 138,
+      "status": "Berjalan, arsip parsial",
+      "tanggal_arsip_nol": [
+        "2026-12-16",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-24",
+        "2026-12-28"
+      ],
+      "tanggal_tanpa_arsip": [],
+      "tanpa_kampung": 3,
+      "terpetakan": 136,
+      "tinggi": 1
+    }
+  ],
+  "jeda_api_ke_pengambilan": {
+    "median_detik": 546.8,
+    "p95_detik": 546.8,
+    "sampel_jeda_valid": 1,
+    "sampel_tercatat": 1
+  }
+}
