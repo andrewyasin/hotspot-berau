@@ -16,9 +16,10 @@
       "2026-12-19",
       "2026-12-20",
       "2026-12-24",
-      "2026-12-28"
+      "2026-12-28",
+      "2026-12-29"
     ],
-    "jeda_detik": 480.7,
+    "jeda_detik": 952.9,
     "kecamatan_aktif": 12,
     "level": {
       "Rendah": 282,
@@ -26,17 +27,17 @@
       "Tinggi": 379
     },
     "periode": {
-      "akhir": "2026-12-28",
-      "hari": 116,
-      "hari_berarsip": 116,
+      "akhir": "2026-12-29",
+      "hari": 117,
+      "hari_berarsip": 117,
       "mulai": "2026-09-04"
     },
-    "scrapedAt": "2026-12-29T09:13:12.386860+08:00",
-    "sel_diperiksa": 6032,
-    "tanggal_sumber": "2026-12-28",
+    "scrapedAt": "2026-12-29T21:50:55.605619+08:00",
+    "sel_diperiksa": 6084,
+    "tanggal_sumber": "2026-12-29",
     "tanpa_arsip": [],
     "tanpa_kampung": 29,
-    "updatedAt": "2026-12-29T01:05:11.723Z"
+    "updatedAt": "2026-12-29T13:35:02.740Z"
   },
   "bulanan": [
     {
@@ -152,10 +153,10 @@
       "bulan": "2026-12",
       "deteksi": 139,
       "hari_aktif": 22,
-      "hari_berarsip": 28,
+      "hari_berarsip": 29,
       "hari_kalender": 31,
       "kecamatan_aktif": 11,
-      "nilai_rekap_diperiksa": 1456,
+      "nilai_rekap_diperiksa": 1508,
       "per_kecamatan": {
         "BATU PUTIH": 4,
         "BIATAN": 8,
@@ -180,20 +181,19 @@
         "2026-12-19",
         "2026-12-20",
         "2026-12-24",
-        "2026-12-28"
-      ],
-      "tanggal_tanpa_arsip": [
+        "2026-12-28",
         "2026-12-29"
       ],
+      "tanggal_tanpa_arsip": [],
       "tanpa_kampung": 3,
       "terpetakan": 136,
       "tinggi": 1
     }
   ],
   "jeda_api_ke_pengambilan": {
-    "median_detik": 513.75,
-    "p95_detik": 546.8,
-    "sampel_jeda_valid": 2,
-    "sampel_tercatat": 2
+    "median_detik": 546.8,
+    "p95_detik": 952.9,
+    "sampel_jeda_valid": 3,
+    "sampel_tercatat": 3
   }
 }
