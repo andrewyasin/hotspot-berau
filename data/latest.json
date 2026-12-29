@@ -1,8 +1,65 @@
 {
-  "updatedAt": "2026-12-29T13:35:02.740Z",
-  "scrapedAt": "2026-12-29T21:50:55.605619+08:00",
+  "updatedAt": "2026-12-29T22:35:12.036Z",
+  "scrapedAt": "2026-12-30T06:47:38.145901+08:00",
   "sourceDate": "2026-12-29",
-  "totalKaltim": 4,
-  "totalBerau": 0,
-  "points": []
+  "totalKaltim": 13,
+  "totalBerau": 4,
+  "points": [
+    {
+      "lat": 1.2532,
+      "lon": 118.1487,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "BATU PUTIH",
+      "tanggal": "2026-12-29",
+      "waktu": "23:54",
+      "desa": "Tunggal Bumi",
+      "kecamatan_peta": "TALISAYAN"
+    },
+    {
+      "lat": 1.257,
+      "lon": 118.1517,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "BATU PUTIH",
+      "tanggal": "2026-12-29",
+      "waktu": "23:54",
+      "desa": "Tunggal Bumi",
+      "kecamatan_peta": "TALISAYAN"
+    },
+    {
+      "lat": 1.2578,
+      "lon": 118.1465,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "BATU PUTIH",
+      "tanggal": "2026-12-29",
+      "waktu": "23:54",
+      "desa": "Tunggal Bumi",
+      "kecamatan_peta": "TALISAYAN"
+    },
+    {
+      "lat": 1.2595,
+      "lon": 118.1499,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "BATU PUTIH",
+      "tanggal": "2026-12-29",
+      "waktu": "23:54",
+      "desa": "Tunggal Bumi",
+      "kecamatan_peta": "TALISAYAN"
+    }
+  ]
 }

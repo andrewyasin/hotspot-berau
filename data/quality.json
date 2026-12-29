@@ -1,7 +1,7 @@
 {
   "batas": {
     "kampung_kelurahan": 109,
-    "titik_dalam_batas": 6056,
+    "titik_dalam_batas": 6060,
     "titik_luar_batas": 29,
     "kecamatan_cocok_persen": 93.0
   },
@@ -12,8 +12,8 @@
     "hari_berarsip": 117
   },
   "baris": {
-    "mentah": 6085,
-    "setelah_dedup": 6085,
+    "mentah": 6089,
+    "setelah_dedup": 6089,
     "kecamatan_diseragamkan": 123,
     "satelit_diseragamkan": 123
   },
@@ -34,10 +34,10 @@
     },
     "NOAA20": {
       "instrumen": "VIIRS",
-      "titik": 2565,
-      "hari_aktif": 100,
+      "titik": 2569,
+      "hari_aktif": 101,
       "pertama": "2026-09-04",
-      "terakhir": "2026-12-27"
+      "terakhir": "2026-12-29"
     },
     "NOAA21": {
       "instrumen": "VIIRS",
@@ -70,14 +70,13 @@
     "2026-12-19",
     "2026-12-20",
     "2026-12-24",
-    "2026-12-28",
-    "2026-12-29"
+    "2026-12-28"
   ],
   "catatan": [
     "NOAA21 tidak muncul lagi sejak 2026-12-26; jumlah harian sebelum dan sesudah tanggal ini tidak sebanding.",
     "NOAA21 baru muncul sejak 2026-11-02.",
     "SNPP tidak muncul lagi sejak 2026-11-01; jumlah harian sebelum dan sesudah tanggal ini tidak sebanding.",
-    "Hari dengan 0 titik (perlu diverifikasi, bisa berupa celah sumber data): 2026-09-16, 2026-11-12, 2026-11-13, 2026-12-16, 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-24, 2026-12-28, 2026-12-29.",
+    "Hari dengan 0 titik (perlu diverifikasi, bisa berupa celah sumber data): 2026-09-16, 2026-11-12, 2026-11-13, 2026-12-16, 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-24, 2026-12-28.",
     "Pada 2026-09-17, 2026-09-18 sumber data bertukar ke format NASA (skala confidence berbeda); tingkat kepercayaan memakai kolom level.",
     "Batas wilayah (GADM, disederhanakan) tidak identik dengan batas yang dipakai BMKG: 93.0% titik punya label kecamatan yang sama dengan peta, selisih terutama di tepi kecamatan. Kampung/kelurahan pada peta adalah perkiraan.",
     "29 titik jatuh di luar batas peta (umumnya garis pantai)."
