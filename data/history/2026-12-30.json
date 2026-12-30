@@ -1,0 +1,50 @@
+[
+  {
+    "lat": 1.2523,
+    "lon": 118.1538,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "BATU PUTIH",
+    "tanggal": "2026-12-30",
+    "waktu": "00:36"
+  },
+  {
+    "lat": 1.2528,
+    "lon": 118.1502,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "BATU PUTIH",
+    "tanggal": "2026-12-30",
+    "waktu": "00:36"
+  },
+  {
+    "lat": 1.2556,
+    "lon": 118.1543,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "BATU PUTIH",
+    "tanggal": "2026-12-30",
+    "waktu": "00:36"
+  },
+  {
+    "lat": 1.2562,
+    "lon": 118.1508,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA21",
+    "kabupaten": "BERAU",
+    "kecamatan": "BATU PUTIH",
+    "tanggal": "2026-12-30",
+    "waktu": "00:36"
+  }
+]

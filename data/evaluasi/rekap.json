@@ -1,12 +1,12 @@
 {
   "audit": {
-    "beda_kecamatan_terpetakan": 427,
+    "beda_kecamatan_terpetakan": 431,
     "catatan": [
       "Verifikasi tanggal kosong dan kelengkapan arsip",
       "Tinjau perbedaan spasial bersama pengampu peta"
     ],
-    "deteksi": 6089,
-    "hari_aktif": 108,
+    "deteksi": 6093,
+    "hari_aktif": 109,
     "hari_kosong": [
       "2026-09-16",
       "2026-11-12",
@@ -18,25 +18,25 @@
       "2026-12-24",
       "2026-12-28"
     ],
-    "jeda_detik": 746.1,
+    "jeda_detik": 267.9,
     "kecamatan_aktif": 12,
     "level": {
       "Rendah": 282,
-      "Sedang": 5428,
+      "Sedang": 5432,
       "Tinggi": 379
     },
     "periode": {
-      "akhir": "2026-12-29",
-      "hari": 117,
-      "hari_berarsip": 117,
+      "akhir": "2026-12-30",
+      "hari": 118,
+      "hari_berarsip": 118,
       "mulai": "2026-09-04"
     },
-    "scrapedAt": "2026-12-30T06:47:38.145901+08:00",
-    "sel_diperiksa": 6084,
-    "tanggal_sumber": "2026-12-29",
+    "scrapedAt": "2026-12-30T11:39:30.500828+08:00",
+    "sel_diperiksa": 6136,
+    "tanggal_sumber": "2026-12-30",
     "tanpa_arsip": [],
     "tanpa_kampung": 29,
-    "updatedAt": "2026-12-29T22:35:12.036Z"
+    "updatedAt": "2026-12-30T03:35:02.637Z"
   },
   "bulanan": [
     {
@@ -148,16 +148,16 @@
       "tinggi": 16
     },
     {
-      "beda_kecamatan": 13,
+      "beda_kecamatan": 17,
       "bulan": "2026-12",
-      "deteksi": 143,
-      "hari_aktif": 23,
-      "hari_berarsip": 29,
+      "deteksi": 147,
+      "hari_aktif": 24,
+      "hari_berarsip": 30,
       "hari_kalender": 31,
       "kecamatan_aktif": 11,
-      "nilai_rekap_diperiksa": 1508,
+      "nilai_rekap_diperiksa": 1560,
       "per_kecamatan": {
-        "BATU PUTIH": 8,
+        "BATU PUTIH": 12,
         "BIATAN": 8,
         "BIDUK-BIDUK": 5,
         "GUNUNG TABUR": 4,
@@ -172,7 +172,7 @@
         "TELUK BAYUR": 11
       },
       "rendah": 0,
-      "sedang": 142,
+      "sedang": 146,
       "status": "Berjalan, arsip parsial",
       "tanggal_arsip_nol": [
         "2026-12-16",
@@ -182,18 +182,16 @@
         "2026-12-24",
         "2026-12-28"
       ],
-      "tanggal_tanpa_arsip": [
-        "2026-12-30"
-      ],
+      "tanggal_tanpa_arsip": [],
       "tanpa_kampung": 3,
-      "terpetakan": 140,
+      "terpetakan": 144,
       "tinggi": 1
     }
   ],
   "jeda_api_ke_pengambilan": {
-    "median_detik": 646.45,
+    "median_detik": 546.8,
     "p95_detik": 952.9,
-    "sampel_jeda_valid": 4,
-    "sampel_tercatat": 4
+    "sampel_jeda_valid": 5,
+    "sampel_tercatat": 5
   }
 }

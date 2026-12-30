@@ -1,19 +1,19 @@
 {
   "batas": {
     "kampung_kelurahan": 109,
-    "titik_dalam_batas": 6060,
+    "titik_dalam_batas": 6064,
     "titik_luar_batas": 29,
-    "kecamatan_cocok_persen": 93.0
+    "kecamatan_cocok_persen": 92.9
   },
   "periode": {
     "mulai": "2026-09-04",
-    "akhir": "2026-12-29",
-    "hari": 117,
-    "hari_berarsip": 117
+    "akhir": "2026-12-30",
+    "hari": 118,
+    "hari_berarsip": 118
   },
   "baris": {
-    "mentah": 6089,
-    "setelah_dedup": 6089,
+    "mentah": 6093,
+    "setelah_dedup": 6093,
     "kecamatan_diseragamkan": 123,
     "satelit_diseragamkan": 123
   },
@@ -41,10 +41,10 @@
     },
     "NOAA21": {
       "instrumen": "VIIRS",
-      "titik": 272,
-      "hari_aktif": 43,
+      "titik": 276,
+      "hari_aktif": 44,
       "pertama": "2026-11-02",
-      "terakhir": "2026-12-26"
+      "terakhir": "2026-12-30"
     },
     "SNPP": {
       "instrumen": "VIIRS",
@@ -73,12 +73,11 @@
     "2026-12-28"
   ],
   "catatan": [
-    "NOAA21 tidak muncul lagi sejak 2026-12-26; jumlah harian sebelum dan sesudah tanggal ini tidak sebanding.",
     "NOAA21 baru muncul sejak 2026-11-02.",
     "SNPP tidak muncul lagi sejak 2026-11-01; jumlah harian sebelum dan sesudah tanggal ini tidak sebanding.",
     "Hari dengan 0 titik (perlu diverifikasi, bisa berupa celah sumber data): 2026-09-16, 2026-11-12, 2026-11-13, 2026-12-16, 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-24, 2026-12-28.",
     "Pada 2026-09-17, 2026-09-18 sumber data bertukar ke format NASA (skala confidence berbeda); tingkat kepercayaan memakai kolom level.",
-    "Batas wilayah (GADM, disederhanakan) tidak identik dengan batas yang dipakai BMKG: 93.0% titik punya label kecamatan yang sama dengan peta, selisih terutama di tepi kecamatan. Kampung/kelurahan pada peta adalah perkiraan.",
+    "Batas wilayah (GADM, disederhanakan) tidak identik dengan batas yang dipakai BMKG: 92.9% titik punya label kecamatan yang sama dengan peta, selisih terutama di tepi kecamatan. Kampung/kelurahan pada peta adalah perkiraan.",
     "29 titik jatuh di luar batas peta (umumnya garis pantai)."
   ],
   "tanpa_arsip": []
