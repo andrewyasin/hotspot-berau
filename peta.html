@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Peta kampung · Titik panas Berau</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#103249;font:14px system-ui;display:flex;flex-direction:column;height:100dvh;background:#edf7fb}
+header,footer{display:flex;gap:6px;flex-wrap:wrap;padding:7px;background:white;align-items:center}select,button,input{background:white;color:#103249;font:inherit;border:1px solid #b4cbd6;padding:5px;border-radius:5px;max-width:100%}button{font-weight:bold;cursor:pointer;min-width:33px}button:hover{background:#d5eff5}
+canvas{flex:1;width:100%;min-height:140px;touch-action:none;cursor:grab}footer{font-size:12px}b{color:#00615c}
+</style>
+<header><select id="area" aria-label="Kecamatan"></select><select id="village" aria-label="Kampung atau kelurahan"></select>
+<input type="date" id="start" aria-label="Dari tanggal">–<input type="date" id="end" aria-label="Sampai tanggal"><button id="all">Semua tanggal</button>
+<button id="plus" aria-label="Perbesar">+</button><button id="minus" aria-label="Perkecil">−</button><button id="home">Atur ulang</button></header>
+<canvas tabindex="0" aria-label="Peta Berau. Gunakan tombol panah untuk bergeser dan tombol tambah atau kurang untuk zoom."></canvas>
+<footer><b id="count" role="status">Memuat data…</b><span id="note">Merah · Deteksi satelit | Garis tebal · Kecamatan | Garis tipis · Kampung/kelurahan | Batas indikatif GADM</span></footer>
+<script src="data/snapshot.js"></script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), area=el('area'),village=el('village'),start=el('start'),end=el('end'),note=el('note'),legend=note.textContent;
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+if(!window.BERAU)el('count').textContent='Data gagal dimuat. Muat ulang halaman.';
+const {bounds,rows}=window.BERAU;
+const alias=v=>v==='Radak/buyung-buyung'?'Buyung-Buyung':v||'Belum terpetakan';
+const places=bounds[1].map(f=>f.properties), seen=new Set();
+const data=rows.filter(r=>{
+ const key=[r[0],r[1],+r[5],+r[6],r[7]].join('|');
+ if(seen.has(key)||!r[5]||!r[6]||!Number.isFinite(+r[5]+ +r[6]))return false;
+ seen.add(key);return true;
+});
+let selected=[],centerX,centerY,zoom,scale,points=[],drag;
+const rings=f=>f.geometry.type==='Polygon'?f.geometry.coordinates:f.geometry.coordinates.flat();
+function fit(features){
+ const coords=features.flatMap(f=>rings(f).flat());
+ const x=coords.map(q=>q[0]),y=coords.map(q=>q[1]);
+ centerX=(Math.min(...x)+Math.max(...x))/2;centerY=(Math.min(...y)+Math.max(...y))/2;
+ zoom=1;scale=Math.min(canvas.clientWidth/(Math.max(...x)-Math.min(...x)),canvas.clientHeight/(Math.max(...y)-Math.min(...y)))*.91;
+}
+function draw(){
+ const w=canvas.clientWidth,h=canvas.clientHeight,s=scale*zoom,d=Math.min(devicePixelRatio,2);
+ canvas.width=w*d;canvas.height=h*d;ctx.scale(d,d);
+ const xy=(x,y)=>[w/2+(x-centerX)*s,h/2+(centerY-y)*s];
+ for(const level of [1,0])for(const f of bounds[level]){
+ const p=f.properties;
+ ctx.beginPath();for(const ring of rings(f)){ring.forEach(([x,y],i)=>ctx[i?'lineTo':'moveTo'](...xy(x,y)));ctx.closePath()}
+ if(level){ctx.fillStyle=(village.value?places[+village.value]===p:area.value===p.kecamatan)?'#a7e6ca':'#fcfcf3';ctx.fill('evenodd')}
+ ctx.strokeStyle=level?'#8daeb3':'#204962';ctx.lineWidth=level ? 0.8 : 1.9;ctx.stroke()
+ }
+ points=[];for(const r of selected){
+ const [x,y]=xy(+r[6],+r[5]);if(x<0||x>w||y<0||y>h)continue;
+ points.push({x,y,r});ctx.beginPath();ctx.arc(x,y,4,0,7);ctx.fillStyle='#dc352bd9';ctx.fill();ctx.strokeStyle='white';ctx.lineWidth=.8;ctx.stroke()
+ }
+ const labels=[];ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='white';ctx.lineJoin='round';
+ for(const f of bounds[s>450||village.value?1:0]){
+ const p=f.properties,[x,y]=xy(p.lon,p.lat),name=p.desa?alias(p.desa):p.kecamatan;
+ ctx.font='bold 12px system-ui';const half=ctx.measureText(name).width/2;
+ if(x<half||x>w-half||y<14||y>h-4||labels.some(([a,b,l])=>Math.abs(x-a)<half+l+4&&Math.abs(y-b)<15))continue;
+ labels.push([x,y,half]);ctx.strokeText(name,x,y);ctx.fillStyle='#133c50';ctx.fillText(name,x,y)
+ }
+}
+function options(){
+ village.replaceChildren(new Option('Semua kampung / kelurahan',''));
+ places.forEach((p,i)=>{if(!area.value||area.value===p.kecamatan)village.add(new Option(alias(p.desa)+' · '+p.kecamatan,String(i)))})
+}
+function refresh(move){
+ const p=places[village.value];
+ selected=data.filter(r=>r[0]>=start.value&&r[0]<=end.value&&(!area.value||(r[4]||r[2])===area.value)&&(!p||(p.desa===r[3]&&p.kecamatan===r[4])));
+ if(move)fit(p?[bounds[1][+village.value]]:bounds[0].filter(f=>!area.value||area.value===f.properties.kecamatan));
+ el('count').textContent=!start.value||!end.value||start.value>end.value?'Periksa rentang tanggal':selected.length+' deteksi · '+selected.filter(r=>!r[3]).length+' belum terpetakan';
+ note.textContent=legend;draw()
+}
+area.add(new Option('Semua kecamatan',''));for(const f of bounds[0])area.add(new Option(f.properties.kecamatan,f.properties.kecamatan));
+const dates=data.map(r=>r[0]).sort();
+function reset(){
+ area.value='';options();end.value=new Date(Date.now()+8*3600000).toISOString().slice(0,10);start.value=new Date(Date.parse(end.value)-29*86400000).toISOString().slice(0,10);refresh(true)
+}
+area.onchange=()=>{options();refresh(true)};village.onchange=()=>refresh(true);
+start.onchange=end.onchange=()=>refresh(false);
+el('all').onclick=()=>{start.value=dates[0];end.value=dates.at(-1);refresh(false)};
+el('home').onclick=reset;
+function magnify(n){zoom=Math.max(.5,Math.min(128,zoom*n));draw()}
+el('plus').onclick=()=>magnify(2);el('minus').onclick=()=>magnify(.5);
+canvas.onkeydown=e=>{
+ if(e.key==='+'||e.key==='-')return magnify(e.key==='+'?2:.5);
+ if(!e.key.startsWith('Arrow'))return;
+ e.preventDefault();centerX+=((e.key==='ArrowRight')-(e.key==='ArrowLeft'))*50/(scale*zoom);centerY+=((e.key==='ArrowUp')-(e.key==='ArrowDown'))*50/(scale*zoom);draw()
+};
+canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,centerX,centerY]};
+canvas.onpointermove=e=>{if(!drag)return;centerX=drag[2]-(e.clientX-drag[0])/(scale*zoom);centerY=drag[3]+(e.clientY-drag[1])/(scale*zoom);draw()};
+canvas.onpointercancel=()=>drag=null;
+canvas.onpointerup=e=>{
+ drag=null;const hits=points.filter(t=>Math.hypot(t.x-e.offsetX,t.y-e.offsetY)<7);
+ if(!hits.length){note.textContent=legend;return}
+ const r=hits.at(-1).r;note.textContent=hits.length+' di sekitar titik · '+[alias(r[3]),r[4]||r[2],r[0],r[1]+' WITA',r[7],r[10]].join(' · ')
+};
+reset();new ResizeObserver(draw).observe(canvas);
+</script></html>
