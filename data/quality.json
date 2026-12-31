@@ -7,9 +7,9 @@
   },
   "periode": {
     "mulai": "2026-09-04",
-    "akhir": "2026-12-30",
-    "hari": 118,
-    "hari_berarsip": 118
+    "akhir": "2026-12-31",
+    "hari": 119,
+    "hari_berarsip": 119
   },
   "baris": {
     "mentah": 6093,
@@ -70,12 +70,13 @@
     "2026-12-19",
     "2026-12-20",
     "2026-12-24",
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-31"
   ],
   "catatan": [
     "NOAA21 baru muncul sejak 2026-11-02.",
     "SNPP tidak muncul lagi sejak 2026-11-01; jumlah harian sebelum dan sesudah tanggal ini tidak sebanding.",
-    "Hari dengan 0 titik (perlu diverifikasi, bisa berupa celah sumber data): 2026-09-16, 2026-11-12, 2026-11-13, 2026-12-16, 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-24, 2026-12-28.",
+    "Hari dengan 0 titik (perlu diverifikasi, bisa berupa celah sumber data): 2026-09-16, 2026-11-12, 2026-11-13, 2026-12-16, 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-24, 2026-12-28, 2026-12-31.",
     "Pada 2026-09-17, 2026-09-18 sumber data bertukar ke format NASA (skala confidence berbeda); tingkat kepercayaan memakai kolom level.",
     "Batas wilayah (GADM, disederhanakan) tidak identik dengan batas yang dipakai BMKG: 92.9% titik punya label kecamatan yang sama dengan peta, selisih terutama di tepi kecamatan. Kampung/kelurahan pada peta adalah perkiraan.",
     "29 titik jatuh di luar batas peta (umumnya garis pantai)."
