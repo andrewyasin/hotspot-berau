@@ -19,7 +19,7 @@
       "2026-12-28",
       "2026-12-31"
     ],
-    "jeda_detik": 1087.1,
+    "jeda_detik": 694.5,
     "kecamatan_aktif": 12,
     "level": {
       "Rendah": 282,
@@ -32,12 +32,12 @@
       "hari_berarsip": 119,
       "mulai": "2026-09-04"
     },
-    "scrapedAt": "2026-12-31T21:23:10.235726+08:00",
+    "scrapedAt": "2027-01-01T06:46:46.660518+08:00",
     "sel_diperiksa": 6188,
     "tanggal_sumber": "2026-12-31",
     "tanpa_arsip": [],
     "tanpa_kampung": 29,
-    "updatedAt": "2026-12-31T13:05:03.171Z"
+    "updatedAt": "2026-12-31T22:35:12.123Z"
   },
   "bulanan": [
     {
@@ -174,7 +174,7 @@
       },
       "rendah": 0,
       "sedang": 146,
-      "status": "Berjalan, arsip lengkap menurut tanggal",
+      "status": "Bulan lampau, arsip lengkap menurut tanggal",
       "tanggal_arsip_nol": [
         "2026-12-16",
         "2026-12-18",
@@ -191,9 +191,9 @@
     }
   ],
   "jeda_api_ke_pengambilan": {
-    "median_detik": 811.6,
+    "median_detik": 778.85,
     "p95_detik": 1630.6,
-    "sampel_jeda_valid": 9,
-    "sampel_tercatat": 9
+    "sampel_jeda_valid": 10,
+    "sampel_tercatat": 10
   }
 }
