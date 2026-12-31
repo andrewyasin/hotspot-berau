@@ -31,7 +31,7 @@ function select(key,name,values){
  return `<label>${name}<select id="${key}"><option value="">Semua</option>${values.map(k=>`<option value="${esc(k)}" ${k===f[key]?'selected':''}>${esc(key==='k'?title(k):k)}</option>`).join('')}</select></label>`
 }
 function filters(){
- let vs=[...new Set(all.filter(r=>!f.k||r.k===f.k).map(r=>r.v))].sort();
+ let vs=[...new Set([...D.bounds[1].filter(ft=>!f.k||ft.properties.kecamatan===f.k).map(ft=>ft.properties.desa),...all.filter(r=>!f.k||r.k===f.k).map(r=>r.v)])].sort();
  $('#filters').innerHTML=`<div class="tools filters">${['a','b'].map((k,i)=>`<label>${i?'Sampai':'Mulai'}<input id="${k}" type="date" min="${lo}" max="${hi}" value="${f[k]}"></label>`).join('')}
  ${select('k','Kecamatan',D.areas)}${select('v','Kampung / kel.',vs)}${select('s','Satelit',[...new Set(all.map(r=>r.s))].sort())}${select('l','Kepercayaan',Object.keys(colors))}
  <button id="reset">Atur ulang</button></div><div class="row"><small id="count"></small><div class="tools">${[7,30,0].map(n=>`<button data-range="${n}">${n?n+' hari':'Semua tanggal'}</button>`).join('')}</div></div>`;
@@ -141,7 +141,9 @@ function render(){
 function boot(){
  if(!D?.rows?.length)throw Error('Snapshot');
  lo=D.days[0];hi=D.days.at(-1);
- all=D.rows.map(([t,h,k,v,p,y,x,s,i,o,l])=>({t,h,k,v:v||'Di luar poligon',p,y:+y,x:+x,s,i,o,l}));
+ const label=v=>v==='Radak/buyung-buyung'?'Buyung-Buyung':v||'Belum terpetakan';
+ for(const f of D.bounds[1])f.properties.desa=label(f.properties.desa);
+ all=D.rows.map(([t,h,k,v,p,y,x,s,i,o,l])=>({t,h,k,v:label(v),p,y:+y,x:+x,s,i,o,l}));
  let stale=Date.now()-Date.parse(D.updated)>12*3600000||hi<new Date(Date.now()+28800000).toISOString().slice(0,10);
  $('#status').innerHTML=`<span class="tag ${stale?'warn':''}">${stale?'Periksa keterkinian':'Arsip berkala'} · ${date(hi)}</span><small>Diambil ${stamp(D.updated)}</small>`;
  reset();window.onhashchange=()=>{render();window.scrollTo(0,0)};render()
