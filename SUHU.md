@@ -1,0 +1,7 @@
+## Suhu kecerahan satelit
+
+Jalankan `python scripts/thermal.py` setelah build, atau tambahkan argumen direktori CSV FIRMS untuk pengujian luring. [NASA FIRMS / LANCE](https://firms.modaps.eosdis.nasa.gov/active_fire/) menyediakan data NRT Asia Tenggara 7 hari MODIS C6.1 (Aqua/Terra) dan VIIRS C2 (NOAA20/21). Atribusi data NASA FIRMS, bagian dari NASA EOSDIS. Data sementara dapat direvisi. Berkas `data/clean/suhu_firms.csv` hanya memuat pasangan yang lolos. Jangan mengganti tabel utama dengan subset ini.
+
+Kunci memakai satelit, tanggal, menit serta toleransi pembulatan 0,00005 derajat per sumbu. Jam asli dipertahankan. Offset +7 teramati pada 15 pasangan awal. +8 juga diuji untuk mengantisipasi perubahan sumber. Tolak relasi ambigu dua arah. Waktu lokal selalu dari UTC NASA ditambah 8 jam. Gunakan tanggal_wita dan jam_wita untuk grafik termal.
+
+Suhu kecerahan piksel = bright_ti4 (VIIRS) atau brightness (MODIS) dalam K dikurangi 273,15. Hindari tafsiran suhu api atau udara. Pisahkan statistik per sensor. FRP dalam MW adalah daya radiasi. Saringan konservatif 200–550 K, VIIRS I4 di bawah 367 K, FRP nonnegatif. Ini belum menjamin semua kasus saturasi teridentifikasi. Tidak mengisi data hilang dengan nol. Simpan pasangan lama di luar jendela. Pantau peringatan unduhan dan jumlah cocok di Actions. Jika jeda melebihi tujuh hari, unduh arsip NASA untuk mengisi periode yang terlewat. Jalankan `python -m unittest discover -s tests -p test_thermal.py`.
