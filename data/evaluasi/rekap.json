@@ -17,9 +17,10 @@
       "2026-12-20",
       "2026-12-24",
       "2026-12-28",
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "jeda_detik": 694.5,
+    "jeda_detik": 1227.8,
     "kecamatan_aktif": 12,
     "level": {
       "Rendah": 282,
@@ -27,17 +28,17 @@
       "Tinggi": 379
     },
     "periode": {
-      "akhir": "2026-12-31",
-      "hari": 119,
-      "hari_berarsip": 119,
+      "akhir": "2027-01-01",
+      "hari": 120,
+      "hari_berarsip": 120,
       "mulai": "2026-09-04"
     },
-    "scrapedAt": "2027-01-01T06:46:46.660518+08:00",
-    "sel_diperiksa": 6188,
-    "tanggal_sumber": "2026-12-31",
+    "scrapedAt": "2027-01-01T11:55:31.281487+08:00",
+    "sel_diperiksa": 6240,
+    "tanggal_sumber": "2027-01-01",
     "tanpa_arsip": [],
     "tanpa_kampung": 29,
-    "updatedAt": "2026-12-31T22:35:12.123Z"
+    "updatedAt": "2027-01-01T03:35:03.459Z"
   },
   "bulanan": [
     {
@@ -188,12 +189,47 @@
       "tanpa_kampung": 3,
       "terpetakan": 144,
       "tinggi": 1
+    },
+    {
+      "beda_kecamatan": 0,
+      "bulan": "2027-01",
+      "deteksi": 0,
+      "hari_aktif": 0,
+      "hari_berarsip": 1,
+      "hari_kalender": 31,
+      "kecamatan_aktif": 0,
+      "nilai_rekap_diperiksa": 52,
+      "per_kecamatan": {
+        "BATU PUTIH": 0,
+        "BIATAN": 0,
+        "BIDUK-BIDUK": 0,
+        "GUNUNG TABUR": 0,
+        "KELAY": 0,
+        "MARATUA": 0,
+        "PULAU DERAWAN": 0,
+        "SAMBALIUNG": 0,
+        "SEGAH": 0,
+        "TABALAR": 0,
+        "TALISAYAN": 0,
+        "TANJUNG REDEB": 0,
+        "TELUK BAYUR": 0
+      },
+      "rendah": 0,
+      "sedang": 0,
+      "status": "Berjalan, arsip parsial",
+      "tanggal_arsip_nol": [
+        "2027-01-01"
+      ],
+      "tanggal_tanpa_arsip": [],
+      "tanpa_kampung": 0,
+      "terpetakan": 0,
+      "tinggi": 0
     }
   ],
   "jeda_api_ke_pengambilan": {
-    "median_detik": 778.85,
+    "median_detik": 811.6,
     "p95_detik": 1630.6,
-    "sampel_jeda_valid": 10,
-    "sampel_tercatat": 10
+    "sampel_jeda_valid": 11,
+    "sampel_tercatat": 11
   }
 }
