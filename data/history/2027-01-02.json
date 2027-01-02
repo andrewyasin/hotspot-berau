@@ -1,0 +1,26 @@
+[
+  {
+    "lat": 1.4986,
+    "lon": 117.0442,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "KELAY",
+    "tanggal": "2027-01-02",
+    "waktu": "00:38"
+  },
+  {
+    "lat": 1.4988,
+    "lon": 117.0437,
+    "confidence": 8,
+    "level": "sedang",
+    "levelName": "Sedang",
+    "satelit": "NOAA20",
+    "kabupaten": "BERAU",
+    "kecamatan": "KELAY",
+    "tanggal": "2027-01-02",
+    "waktu": "00:38"
+  }
+]

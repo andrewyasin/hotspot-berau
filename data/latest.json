@@ -1,8 +1,37 @@
 {
-  "updatedAt": "2027-01-01T22:35:11.565Z",
-  "scrapedAt": "2027-01-02T06:51:07.324423+08:00",
-  "sourceDate": "2027-01-01",
-  "totalKaltim": 4,
-  "totalBerau": 0,
-  "points": []
+  "updatedAt": "2027-01-02T03:35:02.518Z",
+  "scrapedAt": "2027-01-02T11:37:21.755498+08:00",
+  "sourceDate": "2027-01-02",
+  "totalKaltim": 8,
+  "totalBerau": 2,
+  "points": [
+    {
+      "lat": 1.4986,
+      "lon": 117.0442,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "KELAY",
+      "tanggal": "2027-01-02",
+      "waktu": "00:38",
+      "desa": "Merapun",
+      "kecamatan_peta": "KELAY"
+    },
+    {
+      "lat": 1.4988,
+      "lon": 117.0437,
+      "confidence": 8,
+      "level": "sedang",
+      "levelName": "Sedang",
+      "satelit": "NOAA20",
+      "kabupaten": "BERAU",
+      "kecamatan": "KELAY",
+      "tanggal": "2027-01-02",
+      "waktu": "00:38",
+      "desa": "Merapun",
+      "kecamatan_peta": "KELAY"
+    }
+  ]
 }

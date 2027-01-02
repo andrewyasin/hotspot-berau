@@ -5,8 +5,8 @@
       "Verifikasi tanggal kosong dan kelengkapan arsip",
       "Tinjau perbedaan spasial bersama pengampu peta"
     ],
-    "deteksi": 6093,
-    "hari_aktif": 109,
+    "deteksi": 6095,
+    "hari_aktif": 110,
     "hari_kosong": [
       "2026-09-16",
       "2026-11-12",
@@ -20,25 +20,25 @@
       "2026-12-31",
       "2027-01-01"
     ],
-    "jeda_detik": 955.8,
+    "jeda_detik": 139.2,
     "kecamatan_aktif": 12,
     "level": {
       "Rendah": 282,
-      "Sedang": 5432,
+      "Sedang": 5434,
       "Tinggi": 379
     },
     "periode": {
-      "akhir": "2027-01-01",
-      "hari": 120,
-      "hari_berarsip": 120,
+      "akhir": "2027-01-02",
+      "hari": 121,
+      "hari_berarsip": 121,
       "mulai": "2026-09-04"
     },
-    "scrapedAt": "2027-01-02T06:51:07.324423+08:00",
-    "sel_diperiksa": 6240,
-    "tanggal_sumber": "2027-01-01",
+    "scrapedAt": "2027-01-02T11:37:21.755498+08:00",
+    "sel_diperiksa": 6292,
+    "tanggal_sumber": "2027-01-02",
     "tanpa_arsip": [],
     "tanpa_kampung": 29,
-    "updatedAt": "2027-01-01T22:35:11.565Z"
+    "updatedAt": "2027-01-02T03:35:02.518Z"
   },
   "bulanan": [
     {
@@ -193,18 +193,18 @@
     {
       "beda_kecamatan": 0,
       "bulan": "2027-01",
-      "deteksi": 0,
-      "hari_aktif": 0,
-      "hari_berarsip": 1,
+      "deteksi": 2,
+      "hari_aktif": 1,
+      "hari_berarsip": 2,
       "hari_kalender": 31,
-      "kecamatan_aktif": 0,
-      "nilai_rekap_diperiksa": 52,
+      "kecamatan_aktif": 1,
+      "nilai_rekap_diperiksa": 104,
       "per_kecamatan": {
         "BATU PUTIH": 0,
         "BIATAN": 0,
         "BIDUK-BIDUK": 0,
         "GUNUNG TABUR": 0,
-        "KELAY": 0,
+        "KELAY": 2,
         "MARATUA": 0,
         "PULAU DERAWAN": 0,
         "SAMBALIUNG": 0,
@@ -215,23 +215,21 @@
         "TELUK BAYUR": 0
       },
       "rendah": 0,
-      "sedang": 0,
+      "sedang": 2,
       "status": "Berjalan, arsip parsial",
       "tanggal_arsip_nol": [
         "2027-01-01"
       ],
-      "tanggal_tanpa_arsip": [
-        "2027-01-02"
-      ],
+      "tanggal_tanpa_arsip": [],
       "tanpa_kampung": 0,
-      "terpetakan": 0,
+      "terpetakan": 2,
       "tinggi": 0
     }
   ],
   "jeda_api_ke_pengambilan": {
-    "median_detik": 952.9,
+    "median_detik": 882.25,
     "p95_detik": 1630.6,
-    "sampel_jeda_valid": 13,
-    "sampel_tercatat": 13
+    "sampel_jeda_valid": 14,
+    "sampel_tercatat": 14
   }
 }

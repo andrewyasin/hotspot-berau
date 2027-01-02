@@ -2296,5 +2296,18 @@
     "by_kecamatan": {},
     "by_level": {},
     "by_satelit": {}
+  },
+  {
+    "date": "2027-01-02",
+    "total": 2,
+    "by_kecamatan": {
+      "KELAY": 2
+    },
+    "by_level": {
+      "Sedang": 2
+    },
+    "by_satelit": {
+      "NOAA20": 2
+    }
   }
 ]
