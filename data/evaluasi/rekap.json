@@ -20,7 +20,7 @@
       "2026-12-31",
       "2027-01-01"
     ],
-    "jeda_detik": 139.2,
+    "jeda_detik": 1672.4,
     "kecamatan_aktif": 12,
     "level": {
       "Rendah": 282,
@@ -33,12 +33,12 @@
       "hari_berarsip": 121,
       "mulai": "2026-09-04"
     },
-    "scrapedAt": "2027-01-02T11:37:21.755498+08:00",
+    "scrapedAt": "2027-01-02T20:32:55.884026+08:00",
     "sel_diperiksa": 6292,
     "tanggal_sumber": "2027-01-02",
     "tanpa_arsip": [],
     "tanpa_kampung": 29,
-    "updatedAt": "2027-01-02T03:35:02.518Z"
+    "updatedAt": "2027-01-02T12:05:03.466Z"
   },
   "bulanan": [
     {
@@ -227,9 +227,9 @@
     }
   ],
   "jeda_api_ke_pengambilan": {
-    "median_detik": 882.25,
-    "p95_detik": 1630.6,
-    "sampel_jeda_valid": 14,
-    "sampel_tercatat": 14
+    "median_detik": 952.9,
+    "p95_detik": 1672.4,
+    "sampel_jeda_valid": 15,
+    "sampel_tercatat": 15
   }
 }
